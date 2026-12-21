@@ -1,0 +1,3562 @@
+{
+ "meta": {
+  "generated_at": "2026-12-21T14:54:36+09:00",
+  "week_start": "2026-12-20",
+  "previous_week": "2026-12-13",
+  "methodology_version": "7.2",
+  "source": "GenRank.com API v2",
+  "attribution": "출처: GenRank.com",
+  "notice": "AI 6곳의 답변에서 이름이 나온 횟수를 센 것입니다. 업체 품질·판매 순위가 아닙니다.",
+  "guardrail": "AI 6곳의 답변에서 이름이 나온 횟수입니다. 업체 품질이나 판매 순위가 아닙니다. 방문 전 영업시간·가격을 확인하세요.",
+  "panel": [
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "provider": "OpenAI",
+    "weight": 0.25
+   },
+   {
+    "model_id": "serpapi/naver-ai-overview",
+    "name": "Naver AI Briefing",
+    "provider": "Naver",
+    "weight": 0.23
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "provider": "Anthropic",
+    "weight": 0.19
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "provider": "Google",
+    "weight": 0.16
+   },
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "provider": "Google",
+    "weight": 0.09
+   },
+   {
+    "model_id": "serpapi/naver-ai-mode",
+    "name": "Naver AI Tab",
+    "provider": "Naver",
+    "weight": 0.08
+   }
+  ]
+ },
+ "region": {
+  "id": "ca6fc251-6e94-4c0e-8d6f-76ae479ab20a",
+  "slug": "seoul-geumcheon",
+  "name_ko": "금천구",
+  "name_en": "Geumcheon-gu",
+  "level": "sigungu",
+  "parent_name_ko": "서울특별시",
+  "full_name": "서울특별시 금천구"
+ },
+ "categories": {
+  "places-cafes": {
+   "name_ko": "카페 및 베이커리",
+   "question": {
+    "slug": "places-cafes--seoul-geumcheon",
+    "text": "가산 카페 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 52,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "blog.naver.com",
+     "title": "[구로] 가산디지털단지역 카페 인크커피 노트북하기 좋은 대형 카페 : 네이버 블로그",
+     "type": "portal",
+     "answers": 8
+    },
+    {
+     "domain": "diningcode.com",
+     "title": "인크커피 가산점 - 가산 베이커리, 커피 맛집 - 다이닝코드",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "kr.trip.com",
+     "title": "trip.com",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "m.place.naver.com",
+     "title": "메종크로키",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "메종크로키",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "on.com2us.com",
+     "title": "com2us.com",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "autoreserve.com",
+     "title": "가산디지털단지역, 추천 카페 맛집 20선 - AutoReserve",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "contentworks.tistory.com",
+     "title": "tistory.com",
+     "type": "portal",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "인크커피 가산점",
+     "slug": "인크커피-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9D%B8%ED%81%AC%EC%BB%A4%ED%94%BC-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 22,
+     "trials": 24,
+     "mention_rate": 0.9167,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "원두서점",
+     "slug": "원두서점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%EB%91%90%EC%84%9C%EC%A0%90-seoul-geumcheon",
+     "mentions": 12,
+     "trials": 24,
+     "mention_rate": 0.5,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 6.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.33
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "5TO7&구욱희씨 가산점",
+     "slug": "5to7-구욱희씨-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/5to7-%EA%B5%AC%EC%9A%B1%ED%9D%AC%EC%94%A8-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 9,
+     "trials": 24,
+     "mention_rate": 0.375,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4.67
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "5TO7",
+     "slug": "5to7-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/5to7-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "카페 스미다",
+     "slug": "카페-스미다-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%ED%8E%98-%EC%8A%A4%EB%AF%B8%EB%8B%A4-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-beauty-hair": {
+   "name_ko": "미용실",
+   "question": {
+    "slug": "services-beauty-hair--seoul-geumcheon",
+    "text": "가산 미용실 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 28,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "준오헤어 가산마리오아울렛점",
+     "type": "directory",
+     "answers": 6
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "준오헤어 가산마리오아울렛점",
+     "type": "directory",
+     "answers": 6
+    },
+    {
+     "domain": "mamedene.com",
+     "title": "mamedene.com",
+     "type": "other",
+     "answers": 4
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산동 미용실 단발 추천 ✂️",
+     "type": "portal",
+     "answers": 3
+    },
+    {
+     "domain": "daangn.com",
+     "title": "남자 컷트 잘해주시는 미용실 좀 추천해주세요...!",
+     "type": "directory",
+     "answers": 3
+    },
+    {
+     "domain": "clien.net",
+     "title": "가산디지털단지 인근 미용실 추천 부탁드립니다.",
+     "type": "community",
+     "answers": 1
+    },
+    {
+     "domain": "daejeon.ferrorium.com",
+     "title": "오다헤어 가산디지털점 — 서울 금천구 가산동 미용실 · 시술 사진 5장, 영업시간, 네이버 예약 | 한콕 전국",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "genrank.com",
+     "title": "가산 미용실 추천해 줘 | GenRank.com",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "준오헤어 가산마리오아울렛점",
+     "slug": "준오헤어-가산마리오아울렛점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4-%EA%B0%80%EC%82%B0%EB%A7%88%EB%A6%AC%EC%98%A4%EC%95%84%EC%9A%B8%EB%A0%9B%EC%A0%90-seoul-geumcheon",
+     "mentions": 15,
+     "trials": 24,
+     "mention_rate": 0.625,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.33
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "가온힐조헤어 가산역점",
+     "slug": "가온힐조헤어-가산역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%98%A8%ED%9E%90%EC%A1%B0%ED%97%A4%EC%96%B4-%EA%B0%80%EC%82%B0%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 15,
+     "trials": 24,
+     "mention_rate": 0.625,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.75
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 8.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "리안헤어 가산디지털단지역점",
+     "slug": "리안헤어-가산디지털단지역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%95%88%ED%97%A4%EC%96%B4-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.25
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "순수 가산아스크타워점",
+     "slug": "순수-가산아스크타워점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%88%9C%EC%88%98-%EA%B0%80%EC%82%B0%EC%95%84%EC%8A%A4%ED%81%AC%ED%83%80%EC%9B%8C%EC%A0%90-seoul-geumcheon",
+     "mentions": 11,
+     "trials": 24,
+     "mention_rate": 0.4583,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 7.67
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "이가자헤어비스 현대시티아울렛 가산점",
+     "slug": "이가자헤어비스-현대시티아울렛-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9D%B4%EA%B0%80%EC%9E%90%ED%97%A4%EC%96%B4%EB%B9%84%EC%8A%A4-%ED%98%84%EB%8C%80%EC%8B%9C%ED%8B%B0%EC%95%84%EC%9A%B8%EB%A0%9B-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 2,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-fitness-gyms": {
+   "name_ko": "헬스장",
+   "question": {
+    "slug": "services-fitness-gyms--seoul-geumcheon",
+    "text": "가산 헬스장 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 22,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "빌드업피트니스 PT 독산점",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "빌드업피트니스 PT 독산점",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산동 헬스장 추천 ㅣ [스포애니 가산동점] 스포애니 장단점 포함 : 네이버 블로그",
+     "type": "portal",
+     "answers": 5
+    },
+    {
+     "domain": "fitnesspeople.co.kr",
+     "title": "휘트니스피플 우먼 가산디지털단지역점",
+     "type": "other",
+     "answers": 3
+    },
+    {
+     "domain": "m.blog.naver.com",
+     "title": "가산헬스장 운동하기 좋은 버핏그라운드 가산점 후기 - 네이버 블로그",
+     "type": "portal",
+     "answers": 3
+    },
+    {
+     "domain": "da-gym.co.kr",
+     "title": "가산디지털 멋을채움 피트니스 회원권 가격 ...",
+     "type": "directory",
+     "answers": 2
+    },
+    {
+     "domain": "localmap.co.kr",
+     "title": "중앙헬스클럽 ( 서울특별시 금천구 가산동 ) ...",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "woondoc.com",
+     "title": "woondoc.com",
+     "type": "directory",
+     "answers": 2
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "휘트니스피플 우먼 가산디지털단지역점",
+     "slug": "휘트니스피플-우먼-가산디지털단지역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4%ED%94%BC%ED%94%8C-%EC%9A%B0%EB%A8%BC-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 18,
+     "trials": 24,
+     "mention_rate": 0.75,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.25
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.67
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "스포애니 가산디지털단지역점",
+     "slug": "스포애니-가산디지털단지역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 18,
+     "trials": 24,
+     "mention_rate": 0.75,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "버핏그라운드 가산",
+     "slug": "버핏그라운드-가산-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B2%84%ED%95%8F%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EA%B0%80%EC%82%B0-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.25
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 4
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "헬스보이짐 가산역점",
+     "slug": "헬스보이짐-가산역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%97%AC%EC%8A%A4%EB%B3%B4%EC%9D%B4%EC%A7%90-%EA%B0%80%EC%82%B0%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 10,
+     "trials": 24,
+     "mention_rate": 0.4167,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 6
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "인스타짐 가산디지털단지점",
+     "slug": "인스타짐-가산디지털단지점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9D%B8%EC%8A%A4%ED%83%80%EC%A7%90-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%A0%90-seoul-geumcheon",
+     "mentions": 9,
+     "trials": 24,
+     "mention_rate": 0.375,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.75
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 6.25
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-fitness-yoga": {
+   "name_ko": "요가 및 필라테스 스튜디오",
+   "question": {
+    "slug": "services-fitness-yoga--seoul-geumcheon",
+    "text": "가산 필라테스 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 24,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "리뉴필라테스 가산점",
+     "type": "directory",
+     "answers": 7
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "리뉴필라테스 가산점",
+     "type": "directory",
+     "answers": 7
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산필라테스 / 비기닝필라테스 가산점 / 가격위치영업시간 : 네이버 블로그",
+     "type": "portal",
+     "answers": 5
+    },
+    {
+     "domain": "daangn.com",
+     "title": "가산동 필라테스 싼 가격엔 이유가 있어요",
+     "type": "directory",
+     "answers": 3
+    },
+    {
+     "domain": "instargym.com",
+     "title": "instargym.com",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "ktpy.co.kr",
+     "title": "ktpy.co.kr",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "pf.kakao.com",
+     "title": "kakao.com",
+     "type": "social",
+     "answers": 2
+    },
+    {
+     "domain": "a01.heidi-strawser.com",
+     "title": "서울 금천구 가산동 필라테스 저렴한 곳 추천 TOP ...",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "파란필라테스 가산점",
+     "slug": "파란필라테스-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EB%9E%80%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 19,
+     "trials": 24,
+     "mention_rate": 0.7917,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "타워필라테스 가산디지털역점",
+     "slug": "타워필라테스-가산디지털역점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%83%80%EC%9B%8C%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EC%97%AD%EC%A0%90-seoul-geumcheon",
+     "mentions": 19,
+     "trials": 24,
+     "mention_rate": 0.7917,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.67
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "인스타짐 가산디지털단지점",
+     "slug": "인스타짐-가산디지털단지점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9D%B8%EC%8A%A4%ED%83%80%EC%A7%90-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%A0%90-seoul-geumcheon",
+     "mentions": 14,
+     "trials": 24,
+     "mention_rate": 0.5833,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.75
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "리뉴필라테스 가산점",
+     "slug": "리뉴필라테스-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%A6%AC%EB%89%B4%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 11,
+     "trials": 24,
+     "mention_rate": 0.4583,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "비기닝필라테스 가산점",
+     "slug": "비기닝필라테스-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EA%B8%B0%EB%8B%9D%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 10,
+     "trials": 24,
+     "mention_rate": 0.4167,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.67
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 7
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-health-dental": {
+   "name_ko": "치과",
+   "question": {
+    "slug": "services-health-dental--seoul-geumcheon",
+    "text": "가산 치과 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 26,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "큐프라임가산치과의원 가산디지털단지역",
+     "type": "directory",
+     "answers": 6
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "큐프라임가산치과의원 가산디지털단지역",
+     "type": "directory",
+     "answers": 6
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산동 치과 선택 기준, 주변인들이 추천하는 곳은",
+     "type": "portal",
+     "answers": 2
+    },
+    {
+     "domain": "cashdoc.me",
+     "title": "디지털치과의원 | 금천구 치과 후기 31개 평점 4.8",
+     "type": "directory",
+     "answers": 1
+    },
+    {
+     "domain": "dentalweb.co.kr",
+     "title": "가산동 치과 28곳 - 금천 가산 치과 주소·전화·전문의",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "dentindex.co.kr",
+     "title": "가산디지털단지역 근처 치과 96곳: 전문의, 진료시간, 비급여 가격 비교 | 치과알아서",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "goodhosrank.com",
+     "title": "goodhosrank.com",
+     "type": "directory",
+     "answers": 1
+    },
+    {
+     "domain": "leadersseoul.com",
+     "title": "leadersseoul.com",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "더라인치과의원",
+     "slug": "더라인치과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%9D%BC%EC%9D%B8%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 17,
+     "trials": 24,
+     "mention_rate": 0.7083,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.33
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.25
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "디지털치과의원",
+     "slug": "디지털치과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%94%94%EC%A7%80%ED%84%B8%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 17,
+     "trials": 24,
+     "mention_rate": 0.7083,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "큐프라임가산치과의원 가산디지털단지역",
+     "slug": "큐프라임가산치과의원-가산디지털단지역-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%81%90%ED%94%84%EB%9D%BC%EC%9E%84%EA%B0%80%EC%82%B0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%97%AD-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.33
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "서울호치과의원",
+     "slug": "서울호치과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%ED%98%B8%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.25
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 5.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "연세어반치과의원",
+     "slug": "연세어반치과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%97%B0%EC%84%B8%EC%96%B4%EB%B0%98%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 9,
+     "trials": 24,
+     "mention_rate": 0.375,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 7.33
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-health-oriental": {
+   "name_ko": "한의원",
+   "question": {
+    "slug": "services-health-oriental--seoul-geumcheon",
+    "text": "가산 한의원 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 20,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "편한몸한의원 가산",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "편한몸한의원 가산",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "my-doctor.io",
+     "title": "my-doctor.io",
+     "type": "directory",
+     "answers": 3
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산 한의원 여드름 흉터 새살침 치료 6회차 찐 후기",
+     "type": "portal",
+     "answers": 2
+    },
+    {
+     "domain": "genrank.com",
+     "title": "보담한의원 (가산디지털단지역점): GenRank.com 순위 | GenRank.com",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "goodoc.co.kr",
+     "title": "Goodoc",
+     "type": "directory",
+     "answers": 2
+    },
+    {
+     "domain": "alba.co.kr",
+     "title": "alba.co.kr",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "dongnedoc.kr",
+     "title": "서울 금천구 가산동 한의원 18곳 | 동네닥",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "보담한의원",
+     "slug": "보담한의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B3%B4%EB%8B%B4%ED%95%9C%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 18,
+     "trials": 24,
+     "mention_rate": 0.75,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.33
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 4.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "본라인한의원",
+     "slug": "본라인한의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B3%B8%EB%9D%BC%EC%9D%B8%ED%95%9C%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 17,
+     "trials": 24,
+     "mention_rate": 0.7083,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.67
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.33
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.25
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "편한몸한의원",
+     "slug": "편한몸한의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%8E%B8%ED%95%9C%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 17,
+     "trials": 24,
+     "mention_rate": 0.7083,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 6.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "하늘마음한의원 금천가산점",
+     "slug": "하늘마음한의원-금천가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%8A%98%EB%A7%88%EC%9D%8C%ED%95%9C%EC%9D%98%EC%9B%90-%EA%B8%88%EC%B2%9C%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 6
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.25
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "가산한의원",
+     "slug": "가산한의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%82%B0%ED%95%9C%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 12,
+     "trials": 24,
+     "mention_rate": 0.5,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 8
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-events-florists": {
+   "name_ko": "꽃집",
+   "question": {
+    "slug": "services-events-florists--seoul-geumcheon",
+    "text": "가산 꽃집 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 34,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "봄의선물 가산점",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "봄의선물 가산점",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산디지털단지 꽃집 추천 블로썸가든 꽃다발맛집 추천 내돈내산솔직후기 - Naver Blog",
+     "type": "portal",
+     "answers": 6
+    },
+    {
+     "domain": "xn--2e0bl1s.kr",
+     "title": "블로썸가든 · 생활,편의 > 꽃집,꽃배달 | 가산디지털단지 | 구로.kr",
+     "type": "other",
+     "answers": 3
+    },
+    {
+     "domain": "instagram.com",
+     "title": "블로썸가든 | 가산꽃집 금천꽃집 퍼블릭가산꽃집 (@flo_blossomgarden)",
+     "type": "social",
+     "answers": 2
+    },
+    {
+     "domain": "pf.kakao.com",
+     "title": "kakao.com",
+     "type": "social",
+     "answers": 1
+    },
+    {
+     "domain": "soonwidot.co.kr",
+     "title": "구로 꽃집 - 인기순위 추천 순위닷",
+     "type": "directory",
+     "answers": 1
+    },
+    {
+     "domain": "xn--3e0bw8al6ec5mb2am99bsd.com",
+     "title": "xn--3e0bw8al6ec5mb2am99bsd.com",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "더로즈",
+     "slug": "더로즈-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%A1%9C%EC%A6%88-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 6
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 6.67
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "블로썸가든",
+     "slug": "블로썸가든-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B8%94%EB%A1%9C%EC%8D%B8%EA%B0%80%EB%93%A0-seoul-geumcheon",
+     "mentions": 12,
+     "trials": 24,
+     "mention_rate": 0.5,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3.67
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "플루비아 (가산동)",
+     "slug": "플루비아-가산동-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%A3%A8%EB%B9%84%EC%95%84-%EA%B0%80%EC%82%B0%EB%8F%99-seoul-geumcheon",
+     "mentions": 12,
+     "trials": 24,
+     "mention_rate": 0.5,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 6.67
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "별꽃플라워",
+     "slug": "별꽃플라워-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B3%84%EA%BD%83%ED%94%8C%EB%9D%BC%EC%9B%8C-seoul-geumcheon",
+     "mentions": 11,
+     "trials": 24,
+     "mention_rate": 0.4583,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 6.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 3
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "봄의선물 가산점",
+     "slug": "봄의선물-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B4%84%EC%9D%98%EC%84%A0%EB%AC%BC-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 9,
+     "trials": 24,
+     "mention_rate": 0.375,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-health-dermatology": {
+   "name_ko": "피부과",
+   "question": {
+    "slug": "services-health-dermatology--seoul-geumcheon",
+    "text": "가산 피부과 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 21,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "가산연합의원",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "가산연합의원",
+     "type": "directory",
+     "answers": 10
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "[가산 피부과] 가산 시그니처 피부과 내돈내산 솔직후기 | 사각턱 보톡스 + 주름 보톡스 실제 가격, 통증, 소요시....",
+     "type": "portal",
+     "answers": 4
+    },
+    {
+     "domain": "cashdoc.me",
+     "title": "cashdoc.me",
+     "type": "directory",
+     "answers": 3
+    },
+    {
+     "domain": "genrank.com",
+     "title": "가산 피부과 GenRank.com 순위 | GenRank.com",
+     "type": "other",
+     "answers": 2
+    },
+    {
+     "domain": "modoodoc.com",
+     "title": "가산연합의원 후기/가격/비용 (2026)",
+     "type": "directory",
+     "answers": 2
+    },
+    {
+     "domain": "bitterhope.com",
+     "title": "서울 금천구 피부과 추천, 레이저 시술|리프팅|여드름|보톡스",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "chunatherapyprice.com",
+     "title": "서울 금천구 가산동 피부과 BEST 6 추천",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "가산연합의원",
+     "slug": "가산연합의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%82%B0%EC%97%B0%ED%95%A9%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 21,
+     "trials": 24,
+     "mention_rate": 0.875,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2.67
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "메이퓨어의원 가산디지털점",
+     "slug": "메이퓨어의원-가산디지털점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%A9%94%EC%9D%B4%ED%93%A8%EC%96%B4%EC%9D%98%EC%9B%90-%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EC%A0%90-seoul-geumcheon",
+     "mentions": 20,
+     "trials": 24,
+     "mention_rate": 0.8333,
+     "models_mentioning": 5,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "홀인원의원",
+     "slug": "홀인원의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%ED%99%80%EC%9D%B8%EC%9B%90%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 13,
+     "trials": 24,
+     "mention_rate": 0.5417,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.25
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 4
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "가산시그니처정형외과의원",
+     "slug": "가산시그니처정형외과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%82%B0%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%EC%A0%95%ED%98%95%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 1.33
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.25
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "다드림 피부연구소 가산점",
+     "slug": "다드림-피부연구소-가산점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%93%9C%EB%A6%BC-%ED%94%BC%EB%B6%80%EC%97%B0%EA%B5%AC%EC%86%8C-%EA%B0%80%EC%82%B0%EC%A0%90-seoul-geumcheon",
+     "mentions": 5,
+     "trials": 24,
+     "mention_rate": 0.2083,
+     "models_mentioning": 2,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-beauty-spa": {
+   "name_ko": "스파 및 마사지",
+   "question": {
+    "slug": "services-beauty-spa--seoul-geumcheon",
+    "text": "가산 마사지 잘하는 곳 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 41,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "blog.naver.com",
+     "title": "참약손지압마사지안마원 가산본점 맞춤케어 50분(커플2인)",
+     "type": "portal",
+     "answers": 5
+    },
+    {
+     "domain": "m.place.naver.com",
+     "title": "참약손지압마사지안마원 가산본점",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "참약손지압마사지안마원 가산본점",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "heally.co.kr",
+     "title": "가산동 두바이테라피 - 마사지 코스·가격·후기...",
+     "type": "directory",
+     "answers": 4
+    },
+    {
+     "domain": "mazzang.info",
+     "title": "mazzang.info",
+     "type": "other",
+     "answers": 4
+    },
+    {
+     "domain": "48640.msgmsg.co.kr",
+     "title": "금천 가산동 [두바이테라피] 스웨디시마사지 정보 ...",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "chamyakson.co.kr",
+     "title": "국가공인자격증 | 참약손지압마사지안마원",
+     "type": "other",
+     "answers": 1
+    },
+    {
+     "domain": "genrank.com",
+     "title": "가산 마사지 잘하는 곳 추천해 줘 | GenRank.com",
+     "type": "other",
+     "answers": 1
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "참약손지압마사지안마원 가산본점",
+     "slug": "참약손지압마사지안마원-가산본점-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%B0%B8%EC%95%BD%EC%86%90%EC%A7%80%EC%95%95%EB%A7%88%EC%82%AC%EC%A7%80%EC%95%88%EB%A7%88%EC%9B%90-%EA%B0%80%EC%82%B0%EB%B3%B8%EC%A0%90-seoul-geumcheon",
+     "mentions": 14,
+     "trials": 24,
+     "mention_rate": 0.5833,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.25
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "두바이테라피",
+     "slug": "두바이테라피-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%91%90%EB%B0%94%EC%9D%B4%ED%85%8C%EB%9D%BC%ED%94%BC-seoul-geumcheon",
+     "mentions": 9,
+     "trials": 24,
+     "mention_rate": 0.375,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.75
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "가산동 힐링마사지",
+     "slug": "가산동-힐링마사지-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%82%B0%EB%8F%99-%ED%9E%90%EB%A7%81%EB%A7%88%EC%82%AC%EC%A7%80-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "오월스웨디시",
+     "slug": "오월스웨디시-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%9B%94%EC%8A%A4%EC%9B%A8%EB%94%94%EC%8B%9C-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 3,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "베이스테라피",
+     "slug": "베이스테라피-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EB%B2%A0%EC%9D%B4%EC%8A%A4%ED%85%8C%EB%9D%BC%ED%94%BC-seoul-geumcheon",
+     "mentions": 8,
+     "trials": 24,
+     "mention_rate": 0.3333,
+     "models_mentioning": 2,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  },
+  "services-health-obgyn": {
+   "name_ko": "산부인과",
+   "question": {
+    "slug": "services-health-obgyn--seoul-geumcheon",
+    "text": "가산 산부인과 추천해 줘"
+   },
+   "week_start": "2026-12-20",
+   "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+   },
+   "trials_total": 24,
+   "entity_count": 23,
+   "response_models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "cited_sources": [
+    {
+     "domain": "m.place.naver.com",
+     "title": "웨일산부인과의원",
+     "type": "directory",
+     "answers": 8
+    },
+    {
+     "domain": "map.naver.com",
+     "title": "웨일산부인과의원",
+     "type": "directory",
+     "answers": 8
+    },
+    {
+     "domain": "my-doctor.io",
+     "title": "서울 산부인과",
+     "type": "directory",
+     "answers": 7
+    },
+    {
+     "domain": "modoodoc.com",
+     "title": "가산디지털내과의원 후기/가격/비용 (2026)",
+     "type": "directory",
+     "answers": 5
+    },
+    {
+     "domain": "cashdoc.me",
+     "title": "금천구 산부인과 병원 찾기 — 후기·평점·이벤트 ...",
+     "type": "directory",
+     "answers": 4
+    },
+    {
+     "domain": "blog.naver.com",
+     "title": "가산동 가산디지털단지 가디역 웨일산부인과의원 (자궁내막증식 ...",
+     "type": "portal",
+     "answers": 3
+    },
+    {
+     "domain": "goodoc.co.kr",
+     "title": "goodoc.co.kr",
+     "type": "directory",
+     "answers": 3
+    },
+    {
+     "domain": "genrank.com",
+     "title": "가산 산부인과 GenRank.com 순위 | GenRank.com",
+     "type": "other",
+     "answers": 2
+    }
+   ],
+   "candidates": [
+    {
+     "order_by_mentions": 1,
+     "name": "웨일산부인과의원",
+     "slug": "웨일산부인과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9B%A8%EC%9D%BC%EC%82%B0%EB%B6%80%EC%9D%B8%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 23,
+     "trials": 24,
+     "mention_rate": 0.9583,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 3,
+       "mean_rank": 2
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 2,
+     "name": "연세가산산부인과의원",
+     "slug": "연세가산산부인과의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%97%B0%EC%84%B8%EA%B0%80%EC%82%B0%EC%82%B0%EB%B6%80%EC%9D%B8%EA%B3%BC%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 21,
+     "trials": 24,
+     "mention_rate": 0.875,
+     "models_mentioning": 6,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 1.5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 2
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 3,
+     "name": "이든여성의원",
+     "slug": "이든여성의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%9D%B4%EB%93%A0%EC%97%AC%EC%84%B1%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 5,
+     "trials": 24,
+     "mention_rate": 0.2083,
+     "models_mentioning": 4,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 2,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 1,
+       "mean_rank": 3
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 4,
+     "name": "서울아가온여성의원",
+     "slug": "서울아가온여성의원-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%95%84%EA%B0%80%EC%98%A8%EC%97%AC%EC%84%B1%EC%9D%98%EC%9B%90-seoul-geumcheon",
+     "mentions": 4,
+     "trials": 24,
+     "mention_rate": 0.1667,
+     "models_mentioning": 1,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 2.75
+      }
+     ]
+    },
+    {
+     "order_by_mentions": 5,
+     "name": "제이미즈 산부인과",
+     "slug": "제이미즈-산부인과-seoul-geumcheon",
+     "public_url": "https://www.genrank.com/ko-kr/e/%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%A6%88-%EC%82%B0%EB%B6%80%EC%9D%B8%EA%B3%BC-seoul-geumcheon",
+     "mentions": 4,
+     "trials": 24,
+     "mention_rate": 0.1667,
+     "models_mentioning": 1,
+     "new_this_week": false,
+     "by_model": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "name": "Naver AI Briefing",
+       "trials": 4,
+       "mentions": 4,
+       "mean_rank": 3.25
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "name": "Claude Haiku 5.5",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "name": "Gemini 3.5 Flash-Lite",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "name": "Google AI Overviews",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "name": "Naver AI Tab",
+       "trials": 4,
+       "mentions": 0,
+       "mean_rank": null
+      }
+     ]
+    }
+   ],
+   "history_available": true
+  }
+ },
+ "missing": []
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>첫 단골 — 이사 온 동네, AI 6곳이 불러 준 첫 단골 후보 4주</title>
+  <meta name="description" content="이사 온 첫 달, AI 6곳이 이 동네에서 실제로 이름을 부른 가게를 4주 미션 카드로 하나씩 만나 보는 모바일 웹앱. 데이터 출처: GenRank.com">
+  <meta name="theme-color" content="#FBF6EE">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="app">
+    <header class="appbar" id="appbar">
+      <div class="appbar-top">
+        <a class="brand" href="#/deck" id="brandLink">첫 단골</a>
+        <span class="brand-sub">4주 동네 정착 미션</span>
+      </div>
+      <p class="meta-line" id="metaLine">측정 주 불러오는 중…</p>
+    </header>
+    <main id="main" class="main" tabindex="-1">
+      <div class="loading" role="status">불러오는 중…</div>
+    </main>
+  </div>
+
+  <div class="bottom-dock" id="bottomDock">
+    <p class="footnote" id="footNote">
+      AI 6곳의 답변에서 이름이 나온 횟수입니다. 업체 품질이나 판매 순위가 아닙니다. 방문 전 영업시간·가격을 확인하세요.
+      <span class="footnote-src">출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a></span>
+    </p>
+    <nav class="tabbar" id="tabbar" aria-label="주요 화면" hidden></nav>
+  </div>
+
+  <div class="sheet-root" id="sheetRoot" hidden></div>
+
+  <noscript><p style="padding:16px">이 앱을 쓰려면 JavaScript를 켜 주세요.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

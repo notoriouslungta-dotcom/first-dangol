@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets and local-only files (the API key lives in the vault, never here)
+.env
+.env.*
+*.key
+*.pem
+cache/
+raw_cache/
+
+# Local QA / temp
+node_modules/
+tmp/
+*.tmp
+*.log
+tests/output/
+qa-output/
