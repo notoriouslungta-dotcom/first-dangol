@@ -6,6 +6,7 @@
 ## 한눈에: 실행과 GenRank API 호출
 
 - **한 줄 설명**: 이사 온 동네에서 AI 6곳이 이름을 부른 가게를 4주 동안 매주 한 곳씩 만나 ‘첫 단골’을 만드는 모바일 웹앱
+- **심사용 소스 브랜치**: `source` (생성된 정적 페이지 `r/ q/ e/ sitemap.xml` 제외, 약 56개 파일에 코드·데이터·문서를 모두 담은 트리) · **배포 브랜치**: `main` (같은 소스 + 정적 페이지 1,458개 → GitHub Pages)
 - **배포 주소(로그인 불필요)**: https://notoriouslungta-dotcom.github.io/first-dangol/ · 정적 예: `r/seoul-mapo/` · `q/places-cafes--seoul-mapo/` · `e/프릳츠-도화점-seoul-mapo/`
 - **로컬 실행**: `python3 -m http.server 8000` → http://localhost:8000/
 - **GenRank.com API v2 호출 코드**: 루트 **`build_data.py`** — `API_BASE = "https://www.genrank.com/api/v2"`, `GenRankClient.get()`가 `GET {API_BASE}{path}?language=ko`를 `Authorization: Bearer $GENRANK_API_KEY`로 호출(`urllib.request.urlopen`). 호출 경로: `/regions`, `/models`, `/methodology`, `/runs?scope=regional&weeks=4`, `/categories?limit=1000`, `/questions/{leaf}--{region}/results`(359쌍), `/questions/{leaf}--{region}/history?weeks=2`(359쌍). 상세: [`API_USAGE.md`](API_USAGE.md)
@@ -239,6 +240,7 @@ python3 scripts/qa_static.py          # 정적 페이지 1,460여 개 URL + JS �
 ├── scripts/
 │   ├── build_data.py          # 호환용 래퍼 (실제 코드는 루트 build_data.py)
 │   ├── build_static.py        # data/ → index.html·r/·q/·e/·sitemap·robots·404
+│   ├── publish_source_branch.sh # 심사용 source 브랜치(정적 페이지 제외) 갱신
 │   ├── make_og.py             # 1200×630 공유 그림 생성
 │   ├── check.py               # 데이터·정적 페이지·문구·시크릿 검증
 │   ├── qa_mobile.py           # 360px 모바일 뷰포트 Playwright QA
