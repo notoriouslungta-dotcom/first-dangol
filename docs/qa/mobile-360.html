@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>첫 단골 · 360px 모바일 QA 하네스</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px; background: #242a26; color: #eae4d8;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+    }
+    .phone {
+      width: 372px; height: 792px; padding: 6px; border-radius: 30px;
+      background: #0f1310; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); flex: none;
+    }
+    iframe { width: 360px; height: 780px; border: 0; border-radius: 24px; background: #FBF6EE; display: block; }
+    .note { max-width: 420px; font-size: 14px; line-height: 1.65; }
+    .note h1 { font-size: 18px; margin: 0 0 8px; }
+    .note a { color: #9fd9b8; }
+    .note code { background: #333b36; padding: 1px 5px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <iframe id="app360" src="../../index.html#/" width="360" height="780" title="첫 단골 360px 모바일 미리보기"></iframe>
+  </div>
+  <div class="note">
+    <h1>첫 단골 · 360px 모바일 QA 하네스</h1>
+    <p>폭 360×780px iframe에서 실제 앱(<code>index.html</code>)을 그대로 띄우는 QA 증빙용 페이지입니다. 앱 동작에는 필요 없습니다.</p>
+    <p><a href="../../index.html">index.html 바로 열기</a> · <a href="../../index.html#/deck">미션 덱</a> · <a href="../../index.html#/report">리포트</a></p>
+    <p>앱 화면과 데이터는 모두 정적 파일이며, 입력값은 이 브라우저의 localStorage에만 저장됩니다.</p>
+  </div>
+</body>
+</html>
