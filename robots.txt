@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://notoriouslungta-dotcom.github.io/first-dangol/sitemap.xml

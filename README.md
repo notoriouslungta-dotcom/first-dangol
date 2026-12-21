@@ -6,6 +6,8 @@
 - **배포 주소**: https://notoriouslungta-dotcom.github.io/first-dangol/
 - **데이터 출처**: GenRank.com API v2 · 측정 주 **2026-12-20 (일) ~ 12-26** · 방법론 **v7.2**
 - **실행 환경**: 바닐라 HTML / CSS / JavaScript (외부 라이브러리 0) · 정적 데이터 스냅샷(런타임 API 호출 0)
+- **정적 페이지**: `index.html` 첫 HTML에 마포구 예시 4주 미션·실제 후보·GenRank.com 링크를 정적으로 포함 + 서울 25개구 `r/{region}/` · 지역 질문 359개 `q/{leaf}--{region}/` · 후보 업체 1,771개 `e/{slug}/` · `sitemap.xml`(2,156 URLs) · `robots.txt`
+- **자동 갱신**: 매주 월요일 09:00(KST) 새 측정 주 스냅샷과 정적 페이지를 다시 빌드하는 `scripts/weekly_refresh.sh` + GitHub Actions 워크플로 정의(`docs/ci/weekly-snapshot.yml`)
 
 ## 왜 만들었나
 
@@ -42,6 +44,41 @@
    - `이번 주 이 곳으로 정하기` / `다른 후보 보기` / `이번 주는 건너뛰기` / `화면 수치의 API 원시값 보기`
 4. **방문 기록** — `다녀왔어요!` + 한 줄 메모(선택) + `또 갈래요 / 한 번은 됐어요`. **localStorage에만 저장** (로그인·서버 전송 없음)
 5. **내 첫 단골 리포트** — 방문한 곳과 메모를 모아 **1080×1350 Canvas PNG 카드** 생성·저장(`카드 PNG 저장`), 지원 기기에서는 공유 시트. 새 측정 주 스냅샷이 배포되면 `새 측정 주` 배지로 갱신
+
+## 정적 페이지와 검색 노출 (JavaScript 없이도 읽히는 첫 HTML)
+
+검색엔진과 AI 심사 크롤러는 JavaScript를 실행하지 않고 첫 HTML만 읽습니다. 그래서 `scripts/build_static.py`가 저장된 스냅샷(`data/`)만으로 정적 HTML을 생성합니다(API 호출 0회).
+
+| 파일 / 주소 | 내용 |
+|---|---|
+| `index.html` | 앱 셸 + **정적 미리보기**(`#staticPreview`): 서비스 한 줄 설명, 마포구 예시 4주 미션 4장, 실제 후보·수치(예: 프릳츠 도화점 — 최근 4주 24개 AI 답변 중 18번 언급 · AI 6곳 중 5곳이 꼽음), 질문 원문, GenRank.com 지역·업종×지역·업체 링크, 측정 주·방법론. JavaScript가 로드되면 같은 데이터로 만든 인터랙티브 미션 덱으로 자연스럽게 바뀝니다. 첫 HTML에는 ‘불러오는 중’ 문구가 없습니다. |
+| `r/{region}/index.html` × 25 | 서울 25개구별 정적 랜딩 페이지. 기본 생활 유형 4주 미션 예시(후보 5곳 중 배지 3곳), 23개 업종 질문 목록, GenRank.com 지역/업종×지역/업체 링크, 다른 구 링크 |
+| `q/{leaf}--{region}/index.html` × 359 | 지역 질문별 정적 페이지. 질문 원문, 최근 4주 창, 답변 수, 후보 5곳의 언급 횟수·모델별 점(6곳)·인용 출처, GenRank.com 질문·지역·업체 링크 |
+| `e/{slug}/index.html` × 1,771 | 후보 업체별 정적 페이지. 그 업체가 오른 지역 질문·언급 횟수·모델별 점·배지, GenRank.com 업체·지역·업종 페이지 링크 |
+| `sitemap.xml` | 위 2,156개 공개 주소(홈 + 25개구 + 359개 질문 + 1,771개 업체) |
+| `robots.txt` | `Allow: /` + sitemap 주소 (noindex 없음) |
+| `404.html` | 없는 주소 안내 + 서울 25개구 링크 |
+| `assets/og-image.png` | 1200×630 공유 그림 (`scripts/make_og.py`로 생성) |
+| `favicon.svg` | 인라인 SVG 파비콘 (외부 이미지 없음) |
+
+- 모든 페이지에 **페이지별 `<title>`, `<meta name="description">`, `canonical`, `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card`**, JSON-LD(`WebApplication` / `CollectionPage`+`ItemList` / `ItemList`)를 넣습니다.
+- 배포 주소 기준 canonical: `https://notoriouslungta-dotcom.github.io/first-dangol/` · `.../r/{region}/` · `.../q/{slug}/` · `.../e/{업체슬러그}/`.
+- 정적 페이지에서 앱으로 들어오는 링크는 `index.html?region={region}#/onboarding` — 앱이 `?region=`을 읽어 해당 구를 미리 골라 줍니다.
+- 다시 생성: `python3 scripts/build_static.py` (스냅샷만 읽음, 네트워크 불필요). 공유 그림: `python3 scripts/make_og.py`.
+
+## GenRank.com 연결
+
+데이터를 보여 주는 곳마다 그 값이 나온 GenRank.com 페이지로 가는 링크를 둡니다. 링크는 앱 화면과 첫 HTML·정적 페이지 모두에 들어 있습니다.
+
+| 대상 | 화면 위치 | 링크 |
+|---|---|---|
+| 지역 | 미션 덱 상단·리포트 상단, 모든 정적 페이지 | `https://www.genrank.com/ko-kr/r/{region}` (예: `/ko-kr/r/seoul-mapo`) |
+| 업종 × 지역 (질문) | 미션 덱의 모든 미션 카드, 미션 상세 상단 링크 블록·하단, 질문 정적 페이지 | `https://www.genrank.com/ko-kr/c/{leaf}/r/{region}` (예: `/ko-kr/c/places-cafes/r/seoul-mapo`) |
+| 업체 | 후보 카드마다 `GenRank.com에서 이 업체 보기 ↗` | `https://www.genrank.com/ko-kr/e/{entity.slug}` |
+| 전체 | 머리말 `출처: GenRank.com`, 하단 고지 | `https://www.genrank.com/ko-kr` |
+
+- 미션 상세에는 `GenRank.com에서 “마포 카페 추천해 줘” 질문·카페 및 베이커리 지역 페이지 보기 ↗`, `GenRank.com에서 마포구 지역 페이지 보기 ↗`, `마포구 정적 페이지 보기` 세 가지 바로가기를 링크 블록으로 노출합니다.
+- 앱 화면에는 검색·공유용 정적 페이지(`r/{region}/`)로 가는 링크도 함께 둡니다.
 
 ### 미션 구성 규칙
 - 생활 유형에 따라 미션 풀을 만들고 **이사 직후 급한 순서**(정리·청소 → 카페 → 미용실 → 생활 유형별 → 운동 → 건강)로 4장을 고릅니다.
@@ -91,8 +128,17 @@ python3 -m http.server 8000
 ```
 
 ```bash
-# 스냅샷 검증 (네트워크 불필요)
+# 스냅샷 · 정적 페이지 검증 (네트워크 불필요)
 python3 scripts/check.py
+
+# 스냅샷에서 정적 HTML 2,156개 재생성 (index, r/, q/, e/, sitemap, robots, 404)
+python3 scripts/build_static.py
+
+# 공유 그림 1200×630 재생성 (Playwright 필요)
+python3 scripts/make_og.py
+
+# 주간 스냅샷 갱신 (새 측정 주 수신 → 정적 페이지 재생성 → 검증 → 커밋·푸시)
+GENRANK_API_KEY=... scripts/weekly_refresh.sh
 
 # 스냅샷 다시 빌드 (키는 환경변수로만 주입; 저장소 밖 cache/ 사용)
 GENRANK_API_KEY=... python3 scripts/build_data.py
@@ -107,10 +153,51 @@ python3 scripts/build_data.py --from-snapshot ../sample-snapshot-seoul-mapo.json
 
 ```bash
 pip install playwright && python3 -m playwright install chromium
-python3 scripts/qa_mobile.py          # 스크린샷은 qa-output/ 에 저장
+python3 scripts/qa_mobile.py          # 앱 360px 전체 흐름 QA (스크린샷 qa-output/shots/)
+python3 scripts/qa_static.py          # 정적 페이지 2,160여 개 URL + JS 꺼짐/켜짐 + 링크/오류/느린 응답 QA
 ```
 
 검증 결과 요약은 이 저장소의 `docs/screenshots/` 스크린샷과 함께 남겼습니다. 배포 후에는 `docs/qa/mobile-360.html`(360×780 iframe 하네스)로 어떤 브라우저에서든 360px 화면을 그대로 확인할 수 있습니다.
+
+## 새 측정 주 자동 갱신
+
+- **스케줄 스크립트**: `scripts/weekly_refresh.sh` — `GENRANK_API_KEY` 환경변수만 읽어(파일에 쓰지 않음) ① `scripts/build_data.py --refresh-meta`로 새 측정 주 스냅샷을 받아 `data/`에 저장(분당 28콜 자체 제한, 429/503 `Retry-After` 재시도, 시간이 모자라면 캐시에서 이어 받기) → ② `scripts/build_static.py`로 2,156개 정적 페이지 재생성 → ③ `scripts/check.py` 검증 → ④ `data/ r/ q/ e/ index.html 404.html sitemap.xml robots.txt`에 변경이 있으면 커밋·푸시.
+- **GitHub Actions 워크플로**: `docs/ci/weekly-snapshot.yml`에 준비된 정의를 두었습니다(`cron: "0 0 * * 1"` = 매주 월요일 09:00 KST, 수동 `workflow_dispatch` 포함, `GENRANK_API_KEY` 시크릿이 없으면 기존 스냅샷을 유지하고 초록불로 종료).※ 이 저장소의 GitHub 연결 앱에 workflows 쓰기 권한이 없어 `.github/workflows/`에 바로 푸시할 수 없었습니다. 저장소에 직접 `.github/workflows/weekly-snapshot.yml`로 복사하고 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 매주 월요일 자동 실행됩니다. 대신 로컬 cron·스케줄러에서 `scripts/weekly_refresh.sh`를 주 1회 실행해도 같은 결과가 됩니다.
+- **앱 쪽 감지**: 프로필에 저장된 마지막 확인 측정 주(`profile.lastSeenWeek`)와 `data/index.json`의 `meta.week_start`가 다르면 미션 덱·리포트 상단에 **`새 측정 주 2026-12-20 스냅샷으로 카드가 갱신됐어요. (지난 측정 주 2026-12-13 → 2026-12-20)`** 배너가 뜨고, 덱에는 `측정 주 · 지난 측정 주 → 이번 주 · 매주 월요일 새 측정 주로 자동 갱신` 안내가 상시 표시됩니다.
+- **응답 저장**: 앱 실행 중에는 API 호출 0회(정적 JSON만 읽음). 스냅샷 JSON에 `week_start`·`previous_week`·`methodology_version`·`generated_at`·패널 6곳이 들어 있어 오프라인에서도 갱신 여부를 비교할 수 있습니다.
+- 14일 이상 지난 스냅샷이면 화면에 `오래된 측정 주` 배지가 뜹니다.
+
+## 빈 결과 · 느린 응답 · API 오류 안내
+
+| 상태 | 화면 동작 |
+|---|---|
+| 느린 응답 | 2.5초 넘게 걸리면 머리말 측정 주 줄에 `· 데이터 확인 중…`이 붙고, 그동안 정적 미리보기(마포구 예시)가 계속 보입니다 |
+| 응답 시간 초과 | 12초에 `AbortController`로 끊고 “응답이 제때 오지 않았어요 (12초 초과). 네트워크가 느리거나 잠시 끊긴 것 같아요.” 안내 |
+| 인터넷 연결 끊김 | “인터넷 연결이 끊겼거나 데이터를 읽지 못했어요.” + `다시 시도` + `GenRank.com에서 원본 보기 ↗` |
+| HTTP 404 (스냅샷 없음) | “이 동네·업종의 스냅샷 파일을 찾지 못했어요 (HTTP 404).” + `다시 시도` |
+| HTTP 5xx · 기타 HTTP | “데이터 서버가 잠시 문제가 있어요 (HTTP 500).” / “데이터를 받지 못했어요.” + `다시 시도` |
+| JSON 형식 오류 | “데이터 파일을 읽지 못했어요 (JSON 형식 오류).” + `다시 시도` |
+| 빈 후보 | 미션 상세에 “이 업종은 아직 후보가 없어요” + GenRank.com 업종·지역 페이지 링크 + 미션 덱으로 돌아가기 |
+| 빈 동네(미션 없음) | “이 동네는 아직 측정된 미션이 없어요” + 다른 동네 고르기 + GenRank.com 지역 페이지 링크 |
+| 다녀온 곳 없음(리포트) | “아직 다녀온 곳이 없어요” 빈 상태 + 미션 덱 열기 |
+| 없는 주차·업종 | “이번 주차 미션을 찾을 수 없어요” / “이 업종 데이터를 찾을 수 없어요” + 미션 덱으로 |
+| 오류 화면 공통 | `role="alert"` 상태 블록에 이유·저장된 스냅샷 주(가능하면)·`다시 시도` 버튼·GenRank.com 원본 링크를 함께 표시 (`renderError`, `describeError`, `fetchJson` in `app.js`) |
+
+`scripts/qa_static.py`가 느린 응답 힌트·오류 화면·정적 미리보기 유지·`?region=` 프리필·GenRank.com 링크를 자동 검증합니다.
+
+## 디자인 스타일 근거
+
+| 결정 | 값 | 이유 |
+|---|---|---|
+| 바탕 | 종이 크림 `--bg #FBF6EE`, 카드 흰색 `--surface #FFFFFF`, 메모지 `--surface-2 #F5EFE4`, 선 `--line #E5DCCE` | 이사 온 첫 주말의 ‘이삿짐 상자·단골 수첩’을 연상시키는 종이 질감. AI 앱에 흔한 보라/파랑 그라데이션과 빛나는 유리 상자를 피하고, 콘텐츠 영역에 그라데이션을 쓰지 않습니다 |
+| 잉크 | 딥그린 `--accent #1F5E47` / `--accent-ink #164434`, 강조 테라코타 `--terracotta #A8461A` | 동네 가게 간판·도장의 잉크 느낌. 색은 두 계열만 쓰고 상태색(호박 `#7A5411`, 경고 `#A03324`)은 뜻이 있을 때만 사용합니다 |
+| 폰트 | Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic (시스템 폰트) | 외부 웹폰트·이미지 없이 오프라인에서도 즉시 뜨고, 한글 가독성과 로딩 속도를 지킵니다. 본문 15px / 보조 11.5~13px, 제목 25~27px(800) |
+| 여백·형태 | 8·12·16px 리듬, 카드 반경 12~18px, 1px 종이 테두리, 옅은 그림자 1겹 | 정보가 많은 대시보드가 아니라 손에 드는 ‘미션 카드 한 장’으로 보이게 합니다. 격자형 숫자 상자·이모지 아이콘을 쓰지 않고, 텍스트 라벨과 점으로 상태를 표현합니다 |
+| 모바일 | 최대 폭 480px(모바일 퍼스트), 360px QA, 하단 고정 고지·탭바, 모든 버튼 44~48px 이상 | 한 손으로 이사 첫 주말에 쓰는 화면. 320px에서도 가로 넘침 없음 |
+| 접근성 | 본문 대비 13.82:1, 보조 5.36:1, 강조 7.10:1, 버튼 흰 글자 7.64:1, 배지 4.79:1 (모두 WCAG AA 4.5:1 이상), `:focus-visible` 3px 테두리, `prefers-reduced-motion` 존중, `lang="ko"`, 건너뛰기 링크, 대화상자 `aria-modal` | 읽기·누르기 어려운 화면을 만들지 않습니다 |
+| 정적 페이지 | 앱과 같은 토큰·타이포·카드 형태를 재사용 | JavaScript 없이 열어도 같은 서비스로 보이고, 앱과 정적 페이지 사이 이동이 자연스럽습니다 |
+
+세부 색·간격·타이포 규칙은 `style.css` 상단 주석과 `:root` 토큰에 정리되어 있습니다.
 
 ## 개인정보 · 접근성 · 고지
 
@@ -126,16 +213,26 @@ python3 scripts/qa_mobile.py          # 스크린샷은 qa-output/ 에 저장
 
 ```
 .
-├── index.html                 # 앱 셸 (정적)
-├── style.css                  # 모바일 퍼스트 스타일
+├── index.html                 # 앱 셸 + 정적 미리보기 (build_static.py가 생성)
+├── style.css                  # 모바일 퍼스트 스타일 + 디자인 토큰 주석
 ├── app.js                     # 바닐라 JS: 라우팅·미션 플랜·방문 기록·Canvas PNG
+├── 404.html / robots.txt / sitemap.xml / favicon.svg
+├── assets/og-image.png        # 1200×630 공유 그림
+├── r/<region>/index.html      # 서울 25개구 정적 랜딩 페이지
+├── q/<slug>/index.html        # 지역 질문 359개 정적 페이지
+├── e/<slug>/index.html        # 후보 업체 1,771개 정적 페이지
 ├── data/
 │   ├── index.json
 │   └── regions/seoul-*.json   # 25개구 스냅샷
 ├── scripts/
 │   ├── build_data.py          # GenRank API v2 → data/ (표준 라이브러리만)
-│   ├── check.py               # 데이터·문구·시크릿 검증
-│   └── qa_mobile.py           # 360px 모바일 뷰포트 Playwright QA
+│   ├── build_static.py        # data/ → index.html·r/·q/·sitemap·robots·404
+│   ├── make_og.py             # 1200×630 공유 그림 생성
+│   ├── check.py               # 데이터·정적 페이지·문구·시크릿 검증
+│   ├── qa_mobile.py           # 360px 모바일 뷰포트 Playwright QA
+│   ├── qa_static.py           # 정적/SEO/링크/오류/느린 응답 QA
+│   └── weekly_refresh.sh      # 주간 스냅샷 갱신 스크립트 (cron 등에서 실행)
+├── docs/ci/weekly-snapshot.yml # GitHub Actions에 복사해 쓰는 주간 갱신 워크플로 정의
 ├── docs/screenshots/          # QA 스크린샷 (+ 내 첫 단골 카드 PNG)
 ├── README.md
 ├── LICENSE (MIT)
@@ -144,6 +241,7 @@ python3 scripts/qa_mobile.py          # 스크린샷은 qa-output/ 에 저장
 
 ## AI 도구 사용과 남의 자료
 
-- 구현·문서 초안: Pickle(AI 비서, Anthropic Claude 기반)와 함께 작성했고, 실제 브라우저(모바일 360px 뷰포트)에서 온보딩부터 PNG 저장까지 실행해 검증했습니다.
+- 구현·문서·영상: Pickle(AI 비서, Anthropic Claude 기반)와 함께 작성했고, 실제 브라우저(모바일 360px 뷰포트)에서 온보딩부터 PNG 저장까지 실행해 검증했습니다.
+- 정적 페이지(2,156개)·공유 그림·QA 스크립트도 같은 도구로 생성·검증했습니다.
 - 외부 라이브러리·프레임워크·이미지·폰트 없음: HTML/CSS/JS와 Canvas 2D만 사용했습니다.
 - 데이터: GenRank.com 공개 API v2 응답. 모든 화면·카드에 `출처: GenRank.com`과 해당 페이지 링크를 표시하며, 전체 지수를 재배포하지 않고 업종별 후보 몇 곳만 사용합니다.

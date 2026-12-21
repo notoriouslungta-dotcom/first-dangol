@@ -24,3 +24,6 @@ tmp/
 *.log
 tests/output/
 qa-output/
+
+# CI cache
+.cache/

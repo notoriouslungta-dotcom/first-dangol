@@ -107,7 +107,12 @@ def main() -> int:
                     errors.append("%s/%s: malformed cited source" % (slug, key))
 
     # Text guardrails: no "1위" and no secret-looking strings anywhere in shipped files.
-    for path in [ROOT / "index.html", ROOT / "app.js", ROOT / "style.css", *DATA.rglob("*.json")]:
+    static_files = [p for p in [ROOT / "index.html", ROOT / "404.html", ROOT / "app.js", ROOT / "style.css",
+                                ROOT / "robots.txt", ROOT / "sitemap.xml", ROOT / "favicon.svg"] if p.exists()]
+    static_files += sorted((ROOT / "r").glob("*/index.html"))
+    static_files += sorted((ROOT / "q").glob("*/index.html"))
+    static_files += sorted((ROOT / "e").glob("*/index.html"))
+    for path in [*static_files, *DATA.rglob("*.json")]:
         text = path.read_text(encoding="utf-8")
         for word in FORBIDDEN_TEXT:
             if word in text:
@@ -121,6 +126,108 @@ def main() -> int:
     for needle in ("출처: GenRank.com", "업체 품질이나 판매 순위가 아닙니다", "방문 전 영업시간·가격을 확인하세요", "localStorage", "toDataURL"):
         if needle not in app_js and needle not in (ROOT / "index.html").read_text(encoding="utf-8"):
             errors.append("app is missing required text/feature: %s" % needle)
+
+    # ---- static SEO build checks (scripts/build_static.py)
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for needle in ('<meta name="description"', 'property="og:title"', 'property="og:description"',
+                   'property="og:image"', 'property="og:url"', 'rel="canonical"', 'twitter:card',
+                   'id="staticPreview"', '프릳츠 도화점', '마포 카페 추천해 줘', '24개 AI 답변 중',
+                   '18번 언급', '서울특별시 마포구', 'https://www.genrank.com/ko-kr/r/seoul-mapo',
+                   'https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-mapo',
+                   'https://www.genrank.com/ko-kr/e/', '이사 온 첫 달', '매주 월요일'):
+        if needle not in index_html:
+            errors.append("index.html missing static SEO/preview item: %s" % needle)
+    if "불러오는 중" in index_html:
+        errors.append("index.html still contains '불러오는 중' before JS")
+
+    og_path = ROOT / "assets" / "og-image.png"
+    if not og_path.exists():
+        errors.append("assets/og-image.png missing")
+    else:
+        head = og_path.read_bytes()[:24]
+        if head[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append("assets/og-image.png is not a PNG")
+        else:
+            import struct
+            w, h = struct.unpack(">II", head[16:24])
+            if (w, h) != (1200, 630):
+                errors.append("assets/og-image.png must be 1200x630, got %dx%d" % (w, h))
+    if not (ROOT / "favicon.svg").exists():
+        errors.append("favicon.svg missing")
+
+    sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    robots_text = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").exists() else ""
+    base = "https://notoriouslungta-dotcom.github.io/first-dangol"
+    if "Allow: /" not in robots_text or (base + "/sitemap.xml") not in robots_text:
+        errors.append("robots.txt must allow crawling and point to sitemap.xml")
+    if (base + "/") not in sitemap_text:
+        errors.append("sitemap.xml missing home URL")
+
+    def check_meta(path, canonical_path):
+        t = path.read_text(encoding="utf-8")
+        for needle in ('<meta name="description"', 'property="og:title"', 'property="og:description"',
+                       'property="og:image"', 'property="og:url"', 'rel="canonical"',
+                       base + canonical_path + '"'):
+            if needle not in t:
+                errors.append("%s missing meta: %s" % (path.relative_to(ROOT), needle))
+        return t
+
+    region_pages = sorted((ROOT / "r").glob("*/index.html"))
+    if len(region_pages) != 25:
+        errors.append("expected 25 region static pages, found %d" % len(region_pages))
+    question_pages = sorted((ROOT / "q").glob("*/index.html"))
+    if len(question_pages) != total_pairs:
+        errors.append("expected %d question static pages, found %d" % (total_pairs, len(question_pages)))
+    for reg in regions:
+        slug = reg["slug"]
+        path = ROOT / "r" / slug / "index.html"
+        if not path.exists():
+            errors.append("missing region page: r/%s/index.html" % slug)
+            continue
+        t = check_meta(path, "/r/%s/" % slug)
+        if "%s/r/%s" % (base.replace("https://notoriouslungta-dotcom.github.io/first-dangol", "https://www.genrank.com/ko-kr"), slug) not in t:
+            errors.append("r/%s missing GenRank region link" % slug)
+        if "https://www.genrank.com/ko-kr/c/" not in t:
+            errors.append("r/%s missing GenRank category×region link" % slug)
+        if "https://www.genrank.com/ko-kr/e/" not in t:
+            errors.append("r/%s missing GenRank entity link" % slug)
+        if "%s/r/%s/" % (base, slug) not in sitemap_text:
+            errors.append("sitemap missing region page: %s" % slug)
+        if not (ROOT / "q" / ("%s--%s" % ("places-cafes", slug)) / "index.html").exists():
+            errors.append("missing question page for places-cafes--%s" % slug)
+    for path in question_pages:
+        qslug = path.parent.name
+        leaf, _, slug = qslug.partition("--")
+        t = check_meta(path, "/q/%s/" % qslug)
+        if ("https://www.genrank.com/ko-kr/c/%s/r/%s" % (leaf, slug)) not in t and ("https://www.genrank.com/ko-kr/c/%s/r/%s" % (leaf, slug)) not in t.replace("%2F", "/"):
+            errors.append("q/%s missing GenRank category×region link" % qslug)
+        if ("https://www.genrank.com/ko-kr/r/%s" % slug) not in t:
+            errors.append("q/%s missing GenRank region link" % qslug)
+        if "https://www.genrank.com/ko-kr/e/" not in t:
+            errors.append("q/%s missing GenRank entity link" % qslug)
+        if "%s/q/%s/" % (base, qslug) not in sitemap_text:
+            errors.append("sitemap missing question page: %s" % qslug)
+
+    from urllib.parse import quote as url_quote
+    entity_slugs = {
+        c["slug"]
+        for reg in regions
+        for cat in (json.loads((ROOT / reg["file"]).read_text(encoding="utf-8")).get("categories") or {}).values()
+        for c in (cat.get("candidates") or [])
+    }
+    entity_pages = sorted((ROOT / "e").glob("*/index.html"))
+    if len(entity_pages) != len(entity_slugs):
+        errors.append("expected %d entity static pages, found %d" % (len(entity_slugs), len(entity_pages)))
+    for path in entity_pages:
+        eslug = path.parent.name
+        t = check_meta(path, "/e/%s/" % url_quote(eslug, safe=""))
+        if "https://www.genrank.com/ko-kr/e/" not in t:
+            errors.append("e/%s missing GenRank entity link" % eslug)
+        if ("%s/e/%s/" % (base, url_quote(eslug, safe=""))) not in sitemap_text:
+            errors.append("sitemap missing entity page: %s" % eslug)
+    expected_sitemap = 1 + len(regions) + total_pairs + len(entity_slugs)
+    if sitemap_text.count("<loc>") != expected_sitemap:
+        errors.append("sitemap has %d URLs, expected %d" % (sitemap_text.count("<loc>"), expected_sitemap))
 
     summary = {
         "week_start": meta.get("week_start"),

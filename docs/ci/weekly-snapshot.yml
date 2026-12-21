@@ -1,0 +1,99 @@
+name: Weekly GenRank snapshot
+
+# Ready-to-use GitHub Actions workflow. Copy this file to
+#   .github/workflows/weekly-snapshot.yml
+# (and add the repository secret GENRANK_API_KEY) to run it every Monday 09:00 KST.
+# The same steps are available locally via scripts/weekly_refresh.sh.
+#
+# Rebuilds the saved GenRank API v2 snapshot and the static SEO pages every
+# Monday 09:00 KST (00:00 UTC). The app itself never calls the API at runtime:
+# it reads data/*.json, and shows a "새 측정 주" banner when meta.week_start changes.
+#
+# One-time setup: add the repository secret GENRANK_API_KEY
+# (Settings → Secrets and variables → Actions). Without the secret this
+# workflow exits green and keeps the current snapshot untouched.
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"   # Monday 09:00 Asia/Seoul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check GENRANK_API_KEY secret
+        id: keycheck
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -n "$GENRANK_API_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GENRANK_API_KEY secret is not set. Skipping the weekly refresh and keeping the saved snapshot."
+          fi
+
+      - name: Fetch new measurement week (resume until complete)
+        if: steps.keycheck.outputs.has_key == 'true'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            python3 scripts/build_data.py \
+              --cache "$RUNNER_TEMP/genrank-cache" \
+              --per-minute 28 \
+              --max-seconds 1500 \
+              --refresh-meta
+            code=$?
+            if [ "$code" -eq 0 ]; then
+              echo "Snapshot complete on attempt $attempt."
+              exit 0
+            fi
+            if [ "$code" -ne 3 ]; then
+              echo "build_data.py failed with exit code $code"
+              exit "$code"
+            fi
+            echo "Partial snapshot (attempt $attempt); resuming from cache..."
+          done
+          echo "Snapshot did not complete after 3 attempts."
+          exit 3
+
+      - name: Rebuild static pages (index, 25 districts, 359 questions, 1,771 entities, sitemap)
+        if: steps.keycheck.outputs.has_key == 'true'
+        run: python3 scripts/build_static.py
+
+      - name: Verify snapshot and static pages
+        if: steps.keycheck.outputs.has_key == 'true'
+        run: python3 scripts/check.py
+
+      - name: Commit and push when the snapshot changed
+        if: steps.keycheck.outputs.has_key == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data r q e index.html 404.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "No snapshot changes for this run."
+            exit 0
+          fi
+          WEEK=$(python3 -c "import json;print(json.load(open('data/index.json'))['meta']['week_start'])")
+          git commit -m "data: weekly GenRank snapshot ($WEEK)"
+          git push

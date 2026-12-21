@@ -1,4 +1,16 @@
-/* 첫 단골 — mobile-first, no external assets */
+/* 첫 단골 — mobile-first, no external assets
+ *
+ * Design rationale (also written in README.md → "디자인 스타일 근거"):
+ * - Warm paper palette (--bg #FBF6EE, --surface-2 #F5EFE4, --line #E5DCCE) and one
+ *   deep-green ink (--accent #1F5E47) + one terracotta accent (--terracotta #A8461A):
+ *   a new resident's paper notebook / moving card, not a blue-purple dashboard.
+ * - No gradients on content, no emoji icons, no external webfont or image: only
+ *   system Korean fonts, 1px paper borders, 8/12/16px spacing steps, radius 12–18px.
+ * - Mobile-first 360px column (max-width 480px), body text 15px / muted 11.5–13px,
+ *   every control at least 44–48px tall (Apple HIG / WCAG 2.5.5).
+ * - Every colour pair used for text keeps WCAG AA contrast (see README table).
+ * - Static SEO pages reuse the same tokens so a no-JS page and the app feel alike.
+ */
 :root {
   --bg: #FBF6EE;
   --surface: #FFFFFF;
@@ -9,7 +21,7 @@
   --accent: #1F5E47;
   --accent-ink: #164434;
   --accent-soft: #DCEFE4;
-  --terracotta: #B34D1E;
+  --terracotta: #A8461A;
   --terracotta-soft: #FBE3D4;
   --amber: #7A5411;
   --amber-soft: #F7E9C8;
@@ -457,9 +469,98 @@ details.raw pre {
 }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
+/* ---------- one-line description + GenRank.com links ---------- */
+.oneliner {
+  margin: 10px 0 2px; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 13.5px; line-height: 1.5; border: 1px solid #B9DCC9;
+}
+.genrank-links { display: grid; gap: 6px; margin: 10px 0 0; }
+.genrank-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 42px; padding: 8px 12px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--accent-ink); border: 1px solid #B9DCC9;
+  font-size: 12.5px; font-weight: 800; line-height: 1.4; text-decoration: none;
+  text-align: center; word-break: break-word;
+}
+.genrank-link:hover { text-decoration: underline; }
+.genrank-link.subtle { background: var(--surface); color: var(--accent-ink); border-color: var(--line); font-weight: 700; }
+.genrank-link.small { min-height: 36px; padding: 6px 10px; font-size: 11.5px; justify-content: flex-start; }
+.card-glinks { padding: 0 16px 12px; margin: 0; }
+.refresh-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.refresh-note .new-week-pill {
+  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 800;
+}
+.slow-flag { color: var(--amber); font-weight: 800; }
+.source-title { flex-basis: 100%; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- static (pre-JS) preview & landing pages ---------- */
+.static-preview, .static-page main { line-height: 1.55; }
+.static-hero {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 18px 16px; margin-bottom: 18px;
+}
+.static-hero.compact { padding: 16px 14px; }
+.static-hero h1 { font-size: 25px; line-height: 1.25; margin: 2px 0 10px; letter-spacing: -0.025em; }
+.static-meta { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.static-meta a { color: var(--muted); font-weight: 800; }
+.static-cta { display: grid; gap: 8px; margin-top: 12px; }
+.static-section { margin-top: 22px; }
+.static-points { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 13px; color: var(--ink); }
+.static-points li { line-height: 1.55; }
+.static-points code, .static-points strong { color: var(--accent-ink); }
+.static-missions { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.static-mission {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 14px 12px;
+}
+.static-mission .mission-head { margin-bottom: 6px; }
+.static-mission .question-box { margin-top: 10px; padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
+.static-question { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 4px; }
+.static-cand-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.static-cand-list > li {
+  padding: 10px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #FFFDF9; font-size: 12.5px; line-height: 1.55;
+}
+.static-cand-list > li .g-link { display: inline-block; margin-top: 4px; }
+.static-cand { padding: 13px 13px 12px; }
+.static-cand .cand-name { font-size: 18px; margin-bottom: 4px; }
+.static-cand-links { display: grid; gap: 6px; margin-top: 10px; }
+.static-cand-links .g-link { font-size: 12.5px; }
+.question-link { font-size: 12px; font-weight: 800; color: var(--accent); }
+.static-link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.static-link-list li {
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5;
+}
+.static-link-list li:last-child { border-bottom: 0; }
+.static-link-list a { font-weight: 700; }
+.nav-sub { color: var(--muted); font-size: 11.5px; }
+.nav-g { color: var(--accent); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.district-grid {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+}
+.district-grid li {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: 7px 6px; text-align: center; line-height: 1.35;
+}
+.district-grid a { font-size: 12.5px; font-weight: 800; text-decoration: none; color: var(--accent-ink); }
+.district-grid .nav-sub { display: block; font-size: 10px; }
+.breadcrumb { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+.breadcrumb a { color: var(--muted); font-weight: 700; }
+.static-footer {
+  margin-top: 26px; padding: 12px 16px 24px; border-top: 1px solid var(--line); background: #F4EDE1;
+}
+.static-footer .footnote { border-top: 0; padding: 0 0 6px; background: transparent; }
+.static-page .source-list li { flex-wrap: wrap; }
+.static-page .static-footer { margin-bottom: 0; }
+.empty-state .genrank-link { margin-top: 4px; }
+
 @media (min-width: 520px) {
   body { padding-bottom: 160px; }
   .app { border-radius: 0 0 24px 24px; }
+  .static-page { padding-bottom: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

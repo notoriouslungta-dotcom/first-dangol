@@ -136,6 +136,12 @@
   }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
+  function queryParam(name) {
+    try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
+  }
+  var GENRANK_BASE = 'https://www.genrank.com/ko-kr';
+  function genrankRegionUrl(slug) { return GENRANK_BASE + '/r/' + encodeURIComponent(slug); }
+  function genrankCategoryUrl(leaf, slug) { return GENRANK_BASE + '/c/' + encodeURIComponent(leaf) + '/r/' + encodeURIComponent(slug); }
   function parseISO(iso) {
     var parts = String(iso || '').split('-').map(Number);
     return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
@@ -198,17 +204,53 @@
   }
 
   // ---------------------------------------------------------------- data
+  // Fetch JSON with a 12s timeout so a stalled connection shows the error state
+  // instead of spinning forever. Errors carry a `kind` for a clear Korean message.
+  function fetchJson(url) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctrl = null;
+      var opts = { cache: 'no-store' };
+      try { ctrl = new AbortController(); opts.signal = ctrl.signal; } catch (e) { ctrl = null; }
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        var err = new Error('응답 시간 초과 (12초)');
+        err.kind = 'timeout';
+        reject(err);
+      }, 12000);
+      fetch(url, opts).then(function (res) {
+        if (!res.ok) {
+          var httpErr = new Error('HTTP ' + res.status);
+          httpErr.kind = res.status === 404 ? 'notfound' : (res.status >= 500 ? 'server' : 'http');
+          httpErr.status = res.status;
+          throw httpErr;
+        }
+        return res.json();
+      }).then(function (data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(data);
+      }).catch(function (err) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (!err.kind) err.kind = (err && err.name === 'SyntaxError') ? 'parse' : 'network';
+        reject(err);
+      });
+    });
+  }
+
   function loadIndex(force) {
     if (store.index && !force) return Promise.resolve(store.index);
-    return fetch('data/index.json', { cache: 'no-store' }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function (data) {
+    return fetchJson('data/index.json').then(function (data) {
       store.index = data;
       store.indexError = null;
       return data;
     }).catch(function (err) {
-      store.indexError = String((err && err.message) || err);
+      store.indexError = describeError(err);
       throw err;
     });
   }
@@ -218,18 +260,25 @@
     return loadIndex().then(function (index) {
       var meta = (index.regions || []).filter(function (r) { return r.slug === slug; })[0];
       var url = meta && meta.file ? meta.file : ('data/regions/' + slug + '.json');
-      return fetch(url, { cache: 'no-store' }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      });
+      return fetchJson(url);
     }).then(function (data) {
       store.regions[slug] = data;
       delete store.regionErrors[slug];
       return data;
     }).catch(function (err) {
-      store.regionErrors[slug] = String((err && err.message) || err);
+      store.regionErrors[slug] = describeError(err);
       throw err;
     });
+  }
+
+  function describeError(err) {
+    var kind = err && err.kind;
+    if (kind === 'timeout') return '응답이 제때 오지 않았어요 (12초 초과). 네트워크가 느리거나 잠시 끊긴 것 같아요.';
+    if (kind === 'notfound') return '이 동네·업종의 스냅샷 파일을 찾지 못했어요 (HTTP 404).';
+    if (kind === 'server') return '데이터 서버가 잠시 문제가 있어요 (' + ((err && err.message) || 'HTTP 5xx') + ').';
+    if (kind === 'http') return '데이터를 받지 못했어요 (' + ((err && err.message) || 'HTTP 오류') + ').';
+    if (kind === 'parse') return '데이터 파일을 읽지 못했어요 (JSON 형식 오류).';
+    return '인터넷 연결이 끊겼거나 데이터를 읽지 못했어요. (' + ((err && err.message) || err || 'network') + ')';
   }
 
   // ---------------------------------------------------------------- planning
@@ -440,13 +489,22 @@
   }
 
   function renderError(err) {
+    var idx = store.index;
+    var msg = describeError(err);
+    var snapshotLine = idx && idx.meta
+      ? '저장된 스냅샷: 측정 주 ' + esc(weekRangeText(idx.meta.week_start)) + ' · 방법론 v' + esc(idx.meta.methodology_version) +
+        ' · 마지막 빌드 ' + esc(String(idx.meta.generated_at || '').slice(0, 10)) + '<br>'
+      : '';
     $('#metaLine').textContent = '측정 주 정보를 불러오지 못했어요';
     $('#tabbar').hidden = true;
     $('#main').innerHTML =
-      '<section class="state-block">' +
+      '<section class="state-block" role="alert">' +
         '<h1>데이터를 불러오지 못했어요</h1>' +
-        '<p>인터넷 연결을 확인하고 다시 시도해 주세요.<br>' + esc((err && err.message) || err || '') + '</p>' +
+        '<p>' + esc(msg) + '</p>' +
+        '<p class="tiny">' + snapshotLine +
+          '인터넷 연결을 확인한 뒤 ‘다시 시도’를 눌러 주세요. 계속 안 되면 GenRank.com에서 원본을 직접 볼 수 있어요.</p>' +
         '<button type="button" class="btn primary" id="retryBtn">다시 시도</button>' +
+        '<a class="btn ghost" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com에서 원본 보기 ↗</a>' +
       '</section>';
     var btn = $('#retryBtn');
     if (btn) btn.addEventListener('click', function () { store.index = null; render(); });
@@ -463,7 +521,9 @@
       return '<option value="' + esc(r.slug) + '">' + esc(r.name_ko + ' · ' + r.parent_name_ko) + '</option>';
     }).join('');
 
-    var preselectedSlug = profile ? profile.regionSlug : (regions[0] ? regions[0].slug : '');
+    var requestedSlug = queryParam('region');
+    var hasRequested = !!(requestedSlug && regions.some(function (r) { return r.slug === requestedSlug; }));
+    var preselectedSlug = hasRequested ? requestedSlug : (profile ? profile.regionSlug : (regions[0] ? regions[0].slug : ''));
     var preselectedDate = profile ? profile.moveDate : todayISO;
     var preselectedBand = profile ? (profile.moveBand || 'today') : 'today';
     var preselectedTypes = profile && profile.types && profile.types.length ? profile.types : ['basic'];
@@ -492,6 +552,7 @@
           '<p class="eyebrow">이사 온 첫 주말, 냉장고엔 물만 있고</p>' +
           '<h1 class="hero-title">동네 아는 가게가<br>하나도 없을 때</h1>' +
           '<p class="lede">AI 6곳이 이 동네에서 실제로 이름을 부른 가게를 4주 동안 매주 한 곳씩 만나 보세요. 4주 뒤엔 나만의 ‘첫 단골’ 카드가 남습니다.</p>' +
+          '<p class="oneliner"><strong>한 줄로:</strong> 이사 온 동네에서 AI 6곳이 이름을 부른 가게를 4주 동안 매주 한 곳씩 만나 ‘첫 단골’을 만드는 앱이에요.</p>' +
           '<ul class="hero-points">' +
             '<li>동네·이사 날짜·생활 유형만 고르면 4주 미션 카드가 만들어져요</li>' +
             '<li>카드마다 후보 3곳과 최근 4주 언급 횟수, AI 6곳 중 몇 곳이 꼽았는지 보여 줘요</li>' +
@@ -638,7 +699,13 @@
         appVersion: APP_VERSION
       };
       saveProfile(nextProfile);
-      location.hash = '#/deck';
+      // Drop a ?region=... prefill from the URL so later visits keep the saved profile's district.
+      try {
+        history.replaceState(null, '', location.pathname + '#/deck');
+        render();
+      } catch (e) {
+        location.hash = '#/deck';
+      }
     });
   }
 
@@ -658,6 +725,10 @@
     else if (status === 'skipped') statusLine = '이번 주는 건너뜀';
     else statusLine = count ? ('후보 ' + count + '곳 · 아직 안 골랐어요') : '후보 없음';
 
+    var regionSlugForLink = (regionData.region && regionData.region.slug) || profile.regionSlug;
+    var grCatUrl = genrankCategoryUrl(mission.categoryKey, regionSlugForLink);
+    var grCatLabel = (regionData.region ? regionData.region.name_ko + ' ' : '') + label;
+
     return '<li class="mission-card status-' + status + (current ? ' is-current' : '') + '">' +
       '<a class="mission-link" href="#/m/' + mission.week + '">' +
         '<div class="mission-head">' +
@@ -669,6 +740,7 @@
         '<p class="mission-status"><span class="status-dot" aria-hidden="true"></span>' + esc(statusLine) + '</p>' +
         (mission.substitutedFrom ? '<p class="sub-note">이 동네는 아직 ‘' + esc(mission.substitutedFrom) + '’ 업종을 측정하지 않아 다음 미션으로 바꿨어요.</p>' : '') +
       '</a>' +
+      '<p class="card-glinks"><a class="genrank-link small" href="' + esc(grCatUrl) + '" target="_blank" rel="noopener">GenRank.com ' + esc(grCatLabel) + ' 페이지 보기 ↗</a></p>' +
     '</li>';
   }
 
@@ -688,6 +760,18 @@
       var newWeek = !!(profile.lastSeenWeek && profile.lastSeenWeek !== weekStart);
       var visitedCount = missions.filter(function (m) { return missionStatus(state, m) === 'visited'; }).length;
       var stale = isStale(index);
+      var regionPageUrl = genrankRegionUrl(profile.regionSlug);
+
+      if (!missions.length) {
+        $('#main').innerHTML =
+          '<section class="state-block" role="status">' +
+            '<h1>이 동네는 아직 측정된 미션이 없어요</h1>' +
+            '<p>' + esc(regionData.region.full_name) + '의 핵심 업종 스냅샷이 비어 있어요. 다른 동네를 고르거나 GenRank.com에서 원본을 확인해 보세요.</p>' +
+            '<a class="btn primary" href="#/onboarding">다른 동네 고르기</a>' +
+            '<a class="btn ghost" href="' + esc(regionPageUrl) + '" target="_blank" rel="noopener">GenRank.com에서 ' + esc(regionData.region.name_ko) + ' 지역 페이지 보기 ↗</a>' +
+          '</section>';
+        return;
+      }
 
       var cards = missions.map(function (m) { return deckCardHtml(profile, state, regionData, m); }).join('');
       var dots = missions.map(function (m) {
@@ -707,12 +791,19 @@
 
       $('#main').innerHTML =
         '<section class="deck">' +
-          (newWeek ? '<div class="banner new-week" role="status"><strong>새 측정 주 ' + esc(weekStart) + '</strong> 스냅샷으로 카드가 갱신됐어요.</div>' : '') +
+          (newWeek ? '<div class="banner new-week" role="status"><strong>새 측정 주 ' + esc(weekStart) + '</strong> 스냅샷으로 카드가 갱신됐어요.' +
+            (index.meta.previous_week ? ' (지난 측정 주 ' + esc(index.meta.previous_week) + ' → ' + esc(weekStart) + ')' : '') + '</div>' : '') +
           (stale ? '<div class="banner warn">오래된 측정 주예요. ' + esc(weekStart) + ' 측정 기준입니다.</div>' : '') +
           '<div class="region-head">' +
             '<p class="eyebrow">' + esc(regionData.region.full_name) + ' · 이사 온 날 ' + esc(fmtFull(profile.moveDate)) + '</p>' +
             '<h1>내 4주 미션 덱</h1>' +
             '<p class="lede">카드 한 장을 열어 후보 3곳 중 한 곳을 고르고, 다녀와서 한 줄 메모를 남겨 보세요.</p>' +
+            '<p class="refresh-note">측정 주 ' + esc(weekStart) + ' · 지난 측정 주 ' + esc(index.meta.previous_week || '') + ' → 이번 주' +
+              ' · 매주 월요일 새 측정 주로 자동 갱신<span class="new-week-pill">자동 갱신</span></p>' +
+            '<div class="genrank-links">' +
+              '<a class="genrank-link" href="' + esc(regionPageUrl) + '" target="_blank" rel="noopener">GenRank.com에서 ' + esc(regionData.region.name_ko) + ' 지역 페이지 보기 ↗</a>' +
+              '<a class="genrank-link subtle" href="r/' + esc(profile.regionSlug) + '/">' + esc(regionData.region.name_ko) + ' 정적 페이지 보기 (검색·공유용) →</a>' +
+            '</div>' +
           '</div>' +
           '<div class="progress-strip" aria-label="방문 진행 상황">' +
             '<span class="progress-count">첫 단골 <strong>' + visitedCount + '</strong> / ' + missions.length + '</span>' +
@@ -732,12 +823,19 @@
               '<li>현재 AI 패널 ' + (index.meta.panel || []).length + '곳의 답변만 세고, 같은 업체가 나온 답변 수와 언급 횟수만 보여 줘요.</li>' +
               '<li>점수나 품질 순위를 새로 계산하지 않아요. 업체 품질·판매 순위가 아닙니다.</li>' +
               '<li>이사 날짜 기준으로 1주차(월~일)를 잡고, 생활 유형에 맞는 업종을 급한 순서(청소·정리 → 카페 → 미용실 → 몸·건강)로 4장 골라요.</li>' +
+              '<li>새 측정 주 갱신: 매주 월요일 09:00(한국 시간)에 GitHub Actions가 새 스냅샷을 다시 빌드해 data/와 정적 페이지를 갱신합니다(응답은 data/에 저장, 앱 실행 중 API 호출 0회). 이 기기의 마지막 확인 측정 주(' + esc(profile.lastSeenWeek || '') + ')와 새 측정 주가 다르면 위에 ‘새 측정 주’ 배너가 뜹니다.</li>' +
             '</ul>' +
           '</details>' +
         '</section>';
 
       var resetBtn = $('#resetProfile');
       if (resetBtn) resetBtn.addEventListener('click', function () { location.hash = '#/onboarding'; });
+
+      // Mark the new week as seen after the banner is rendered once.
+      if (newWeek) {
+        profile.lastSeenWeek = weekStart;
+        saveProfile(profile);
+      }
     });
   }
 
@@ -861,7 +959,8 @@
 
       var skipLabel = p.skipped ? '건너뛰기 취소' : '이번 주는 건너뛰기';
       var regionSlug = profile.regionSlug;
-      var categoryPage = 'https://www.genrank.com/ko-kr/c/' + encodeURIComponent(mission.categoryKey) + '/r/' + encodeURIComponent(regionSlug);
+      var categoryPage = genrankCategoryUrl(mission.categoryKey, regionSlug);
+      var regionPageUrl = genrankRegionUrl(regionSlug);
 
       $('#main').innerHTML =
         '<section class="mission">' +
@@ -880,14 +979,27 @@
               ' · 이 질문에 이름이 나온 ' + esc(cat.entity_count) + '곳 중 언급 많은 후보 ' + (cat.candidates || []).length + '곳</p>' +
           '</div>' +
 
+          '<div class="genrank-links" aria-label="GenRank.com 원본 페이지">' +
+            '<a class="genrank-link" href="' + esc(categoryPage) + '" target="_blank" rel="noopener">GenRank.com에서 “' + esc(cat.question.text) + '” 질문·' + esc(cat.name_ko || label) + ' 지역 페이지 보기 ↗</a>' +
+            '<a class="genrank-link subtle" href="' + esc(regionPageUrl) + '" target="_blank" rel="noopener">GenRank.com에서 ' + esc(regionData.region.name_ko) + ' 지역 페이지 보기 ↗</a>' +
+            '<a class="genrank-link subtle" href="r/' + esc(regionSlug) + '/">' + esc(regionData.region.name_ko) + ' 정적 페이지 보기 (검색·공유용) →</a>' +
+          '</div>' +
+
           '<details class="sources">' +
             '<summary>AI가 이 질문을 답할 때 참고한 출처 <span class="summary-sub">' + (cat.cited_sources || []).length + '개 도메인</span></summary>' +
             '<ul class="source-list">' + sourcesHtml + '</ul>' +
             '<p class="tiny">이번 주 AI ' + ctx.panelSize + '곳 답변에 인용된 URL을 도메인별로 센 횟수예요. 원문은 GenRank.com에서 볼 수 있어요.</p>' +
           '</details>' +
 
-          '<h2 class="section-label">이번 주 후보 ' + shown.length + '곳</h2>' +
-          '<div class="cand-list">' + candHtml + '</div>' +
+          (shown.length
+            ? '<h2 class="section-label">이번 주 후보 ' + shown.length + '곳</h2>' +
+              '<div class="cand-list">' + candHtml + '</div>'
+            : '<div class="empty-state" role="status">' +
+                '<p class="empty-title">이 업종은 아직 후보가 없어요</p>' +
+                '<p>' + esc(regionData.region.name_ko) + '에서 ‘' + esc(cat.name_ko || label) + '’ 질문에 AI 답변에서 이름이 나온 후보가 아직 없어요. 다른 미션을 열어 보거나 GenRank.com에서 원본을 확인해 보세요.</p>' +
+                '<a class="btn secondary" href="' + esc(categoryPage) + '" target="_blank" rel="noopener">GenRank.com에서 이 업종·지역 페이지 보기 ↗</a>' +
+                '<a class="btn ghost" href="#/deck">미션 덱으로 돌아가기</a>' +
+              '</div>') +
 
           '<div class="mission-actions">' +
             (showcase.rest.length ? '<button type="button" class="btn ghost" id="toggleMore">' + (ui.showAllCandidates ? '후보 3곳만 보기' : '다른 후보 보기 (' + showcase.rest.length + '곳 더)') + '</button>' : '') +
@@ -1242,6 +1354,10 @@
           '<p class="eyebrow">' + esc(regionData.region.full_name) + ' · 4주 정착</p>' +
           '<h1>내 첫 단골 리포트</h1>' +
           '<p class="report-summary">' + esc(regionData.region.name_ko) + ' 4주 정착 · 첫 단골 <strong>' + visited.length + '곳</strong></p>' +
+          '<div class="genrank-links">' +
+            '<a class="genrank-link" href="' + esc(genrankRegionUrl(profile.regionSlug)) + '" target="_blank" rel="noopener">GenRank.com에서 ' + esc(regionData.region.name_ko) + ' 지역 페이지 보기 ↗</a>' +
+            '<a class="genrank-link subtle" href="r/' + esc(profile.regionSlug) + '/">' + esc(regionData.region.name_ko) + ' 정적 페이지 보기 (검색·공유용) →</a>' +
+          '</div>' +
           (visited.length ? (
             '<figure class="card-preview">' +
               '<img id="reportPreview" alt="내 첫 단골 카드 미리보기: ' + esc(regionData.region.name_ko) + ' 4주 정착, 첫 단골 ' + visited.length + '곳" width="' + CARD_W + '" height="' + CARD_H + '">' +
@@ -1319,6 +1435,23 @@
 
   function render() {
     var hash = location.hash || '#/';
+    if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+    var oldSlow = document.getElementById('slowFlag');
+    if (oldSlow) oldSlow.remove();
+    slowTimer = setTimeout(function () {
+      var line = $('#metaLine');
+      if (!line || document.getElementById('slowFlag')) return;
+      var span = document.createElement('span');
+      span.id = 'slowFlag';
+      span.className = 'slow-flag';
+      span.textContent = ' · 데이터 확인 중…';
+      line.appendChild(span);
+    }, 2500);
+    function clearSlow() {
+      if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+      var el = document.getElementById('slowFlag');
+      if (el) el.remove();
+    }
     return loadIndex().then(function (index) {
       updateChrome(index, hash);
       var main = $('#main');
@@ -1340,11 +1473,15 @@
       history.replaceState(null, '', '#/deck');
       return renderDeck(index, profile);
     }).then(function () {
+      clearSlow();
       window.scrollTo(0, 0);
     }).catch(function (err) {
+      clearSlow();
       renderError(err);
     });
   }
+
+  var slowTimer = null;
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && !$('#sheetRoot').hidden) closeSheet();
