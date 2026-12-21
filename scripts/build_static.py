@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import html
 import json
+import shutil
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -193,6 +194,15 @@ def rest_labels(pool, top):
     return out
 
 
+def collect_entity_slugs(region_data_map):
+    slugs = set()
+    for rdata in region_data_map.values():
+        for cat in (rdata.get("categories") or {}).values():
+            for t in showcase(cat.get("candidates") or []):
+                slugs.add(t["cand"]["slug"])
+    return slugs
+
+
 def plan_missions(cats, cat_names, types=("basic",)):
     """Mirror app.js planMissions() for the default 'basic' life type."""
     available = {k for k, v in cats.items() if (v.get("candidates") or [])}
@@ -249,7 +259,7 @@ def model_dots_html(cand, panel):
     return '<ul class="model-dots" aria-label="AI 서비스별 언급">' + "".join(items) + "</ul>"
 
 
-def meta_head(title, desc, canonical_path, depth=0, og_type="website", jsonld=None, extra=None):
+def meta_head(title, desc, canonical_path, depth=0, og_type="website", jsonld=None, extra=None, compact=False):
     prefix = "../" * depth
     canonical = BASE + canonical_path
     tags = [
@@ -261,22 +271,27 @@ def meta_head(title, desc, canonical_path, depth=0, og_type="website", jsonld=No
         f'<link rel="canonical" href="{e(canonical)}">',
         f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">',
         f'<meta property="og:type" content="{e(og_type)}">',
-        '<meta property="og:site_name" content="첫 단골">',
-        '<meta property="og:locale" content="ko_KR">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(desc)}">',
         f'<meta property="og:image" content="{e(OG_IMAGE)}">',
-        '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="첫 단골 — 이사 온 동네, AI 6곳이 불러 준 첫 단골 후보 4주">',
         f'<meta property="og:url" content="{e(canonical)}">',
-        '<meta name="twitter:card" content="summary_large_image">',
-        f'<meta name="twitter:title" content="{e(title)}">',
-        f'<meta name="twitter:description" content="{e(desc)}">',
-        f'<meta name="twitter:image" content="{e(OG_IMAGE)}">',
         '<meta name="theme-color" content="#FBF6EE">',
         f'<link rel="stylesheet" href="{prefix}style.css">',
     ]
+    if not compact:
+        tags[7:7] = [
+            '<meta property="og:site_name" content="첫 단골">',
+            '<meta property="og:locale" content="ko_KR">',
+        ]
+        tags.extend([
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="첫 단골 — 이사 온 동네, AI 6곳이 불러 준 첫 단골 후보 4주">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{e(title)}">',
+            f'<meta name="twitter:description" content="{e(desc)}">',
+            f'<meta name="twitter:image" content="{e(OG_IMAGE)}">',
+        ])
     if extra:
         tags.extend(extra)
     if jsonld is not None:
@@ -325,26 +340,47 @@ def entity_link_path(slug: str) -> str:
     return f"e/{quote(slug, safe='')}/"
 
 
-def candidate_card_static(cand, badge, badge_cls, panel, entity_prefix="../../"):
+def model_bits_text(cand, panel):
     by_model = {m.get("model_id"): m for m in (cand.get("by_model") or [])}
-    model_bits = []
+    bits = []
     for p in panel:
         m = by_model.get(p["model_id"]) or {}
-        model_bits.append(f"{p['name']} {m.get('mentions', 0)}/{m.get('trials', 0)}")
+        short = MODEL_SHORT.get(p["model_id"], str(p.get("name", "")).split(" ")[0])
+        bits.append(f"{short} {m.get('mentions', 0)}/{m.get('trials', 0)}")
+    return " · ".join(bits)
+
+
+def candidate_card_static(cand, badge, badge_cls, panel, entity_prefix="../../", entity_available=True):
     href = cand.get("public_url") or ""
+    ent_link = (
+        f'<a class="question-link" href="{entity_prefix}{e(entity_link_path(cand["slug"]))}">업체 페이지 →</a>'
+        if entity_available else ""
+    )
     return (
         f'<article class="cand static-cand">'
         f'<div class="cand-head"><span class="badge {badge_cls}">{e(badge)}</span></div>'
         f'<h3 class="cand-name">{e(cand["name"])}</h3>'
         f'<p class="count-main">최근 4주 {e(cand.get("trials"))}개 AI 답변 중 <strong>{e(cand.get("mentions"))}번 언급</strong></p>'
         f'<p class="count-sub">AI {len(panel)}곳 중 <strong>{e(cand.get("models_mentioning"))}곳</strong>이 꼽음</p>'
-        + model_dots_html(cand, panel)
-        + f'<p class="tiny">모델별 언급/답변: {e(" · ".join(model_bits))}</p>'
+        f'<p class="tiny">모델별 언급/답변: {e(model_bits_text(cand, panel))}</p>'
         f'<p class="static-cand-links">'
-        f'<a class="g-link" href="{e(href)}" target="_blank" rel="noopener">GenRank.com에서 이 업체 보기 ↗</a>'
-        f'<a class="question-link" href="{entity_prefix}{e(entity_link_path(cand["slug"]))}">{e(cand["name"])} 페이지 보기 →</a>'
+        f'<a class="g-link" href="{e(href)}" target="_blank" rel="noopener">GenRank.com에서 이 업체 보기 ↗</a>{ent_link}'
         f'</p>'
         f'</article>'
+    )
+
+
+def candidate_line_static(cand, badge, badge_cls, panel, entity_prefix="../../", entity_available=True):
+    href = cand.get("public_url") or ""
+    ent_link = (
+        f' <a class="question-link" href="{entity_prefix}{e(entity_link_path(cand["slug"]))}">업체 페이지 →</a>'
+        if entity_available else ""
+    )
+    return (
+        f'<li><span class="badge {badge_cls}">{e(badge)}</span> <strong>{e(cand["name"])}</strong> — '
+        f'최근 4주 {e(cand.get("trials"))}개 AI 답변 중 <strong>{e(cand.get("mentions"))}번 언급</strong> · '
+        f'AI {len(panel)}곳 중 {e(cand.get("models_mentioning"))}곳이 꼽음 '
+        f'<a class="g-link" href="{e(href)}" target="_blank" rel="noopener">GenRank.com에서 이 업체 보기 ↗</a>{ent_link}</li>'
     )
 
 
@@ -356,7 +392,7 @@ def region_link_path(slug):
     return f"r/{slug}/"
 
 
-def build_question_page(index, region, cat, leaf):
+def build_question_page(index, region, cat, leaf, entity_slugs):
     meta = index["meta"]
     panel = meta["panel"]
     region_slug = region["slug"]
@@ -405,19 +441,15 @@ def build_question_page(index, region, cat, leaf):
         for s in sources
     ) or '<li><span class="src-domain">이번 주 기록된 인용 출처가 없어요</span></li>'
 
-    cands_html = "".join(candidate_card_static(c["cand"], c["badge"], c["cls"], panel) for c in all_cands)
+    cands_html = "".join(
+        candidate_card_static(c["cand"], c["badge"], c["cls"], panel, entity_available=(c["cand"]["slug"] in entity_slugs))
+        for c in all_cands
+    )
     if not cands_html:
         cands_html = (
             '<div class="empty-state"><p class="empty-title">아직 이 질문에서 이름이 나온 후보가 없어요</p>'
             f'<p>다른 업종을 골라 보거나 <a href="{gr_region}" target="_blank" rel="noopener">GenRank.com {e(region["name_ko"])} 지역 페이지</a>에서 직접 확인해 보세요.</p></div>'
         )
-
-    other_cats = "".join(
-        f'<li><a href="../../{e(question_link_path(k, region_slug))}">{e(c["question"]["text"])}</a>'
-        f' <span class="nav-sub">{e(c.get("name_ko") or k)}</span></li>'
-        for k, c in (region.get("_categories") or {}).items()
-        if k != leaf
-    )
 
     body = (
         '<div class="app static-page">'
@@ -452,25 +484,22 @@ def build_question_page(index, region, cat, leaf):
         '<ul class="source-list">' + sources_html + '</ul>'
         '<p class="tiny">이번 주 AI ' + e(len(panel)) + '곳 답변에 인용된 URL을 도메인별로 센 횟수입니다. 점수 재계산 없이 API counts만 그대로 보여 줍니다.</p>'
         '</section>'
-        '<section class="static-section">'
-        f'<h2 class="section-label">{e(region["name_ko"])}의 다른 업종 질문</h2>'
-        '<ul class="static-link-list">' + other_cats + '</ul>'
-        '</section>'
+        '<p class="tiny"><a href="../../' + e(region_link_path(region_slug)) + '">' + e(region["name_ko"]) + '의 다른 업종 질문 보기 →</a></p>'
         '</main>'
         + static_footer(meta, 2)
         + '</div>'
     )
     html_doc = (
         '<!doctype html>\n<html lang="ko">\n<head>\n  '
-        + meta_head(title, desc, canonical, depth=2, og_type="article", jsonld=jsonld)
+        + meta_head(title, desc, canonical, depth=2, og_type="article", jsonld=jsonld, compact=True)
         + '\n</head>\n<body>\n  <a class="skip-link" href="#mainContent">본문으로 바로가기</a>\n  '
         + body.replace('<main class="main">', '<main class="main" id="mainContent">', 1)
-        + '\n  <noscript><p class="tiny" style="padding:12px 16px">이 페이지는 정적 HTML입니다. 미션을 직접 고르고 방문 기록을 남기려면 <a href="../../index.html">첫 단골 앱</a>에서 JavaScript를 켜 주세요.</p></noscript>\n</body>\n</html>\n'
+        + '\n  <noscript><p class="tiny" style="padding:12px 16px">정적 HTML입니다. 미션을 고르고 기록하려면 <a href="../../index.html">첫 단골 앱</a>을 여세요.</p></noscript>\n</body>\n</html>\n'
     )
     return html_doc
 
 
-def build_region_page(index, region, region_data):
+def build_region_page(index, region, region_data, entity_slugs):
     meta = index["meta"]
     panel = meta["panel"]
     slug = region["slug"]
@@ -524,7 +553,11 @@ def build_region_page(index, region, region_data):
         q = cat.get("question") or {"text": key, "slug": f"{key}--{slug}"}
         label = MISSION_LABELS.get(key, cat.get("name_ko") or key)
         top = showcase(cat.get("candidates") or [])
-        cands_html = "".join(candidate_card_static(c["cand"], c["badge"], c["cls"], panel) for c in top)
+        cands_html = "".join(
+            candidate_line_static(c["cand"], c["badge"], c["cls"], panel,
+                                  entity_available=(c["cand"]["slug"] in entity_slugs))
+            for c in top
+        )
         gr_cat = genrank_category_region_url(key, slug)
         qpath = "../../" + question_link_path(key, slug)
         sub_note = (
@@ -542,7 +575,7 @@ def build_region_page(index, region, region_data):
             f'<p class="question-text">“{e(q["text"])}”</p>'
             f'<p class="question-sub">최근 4주 {e((cat.get("window") or {}).get("from_week", ""))} ~ {e((cat.get("window") or {}).get("to_week", ""))}'
             f' · {e(cat.get("trials_total", 0))}개 AI 답변 · 이름이 나온 {e(cat.get("entity_count", 0))}곳 중 언급 많은 후보 {e(len(cat.get("candidates") or []))}곳</p></div>'
-            '<div class="cand-list static-cand-list">' + (cands_html or '<div class="empty-state"><p class="empty-title">아직 후보가 없어요</p></div>') + '</div>'
+            '<ul class="static-cand-list">' + (cands_html or '<li>아직 후보가 없어요</li>') + '</ul>'
             '<p class="static-cand-links">'
             f'<a class="genrank-link" href="{e(gr_cat)}" target="_blank" rel="noopener">GenRank.com에서 {e(region["name_ko"])} {e(cat.get("name_ko") or label)} 페이지 보기 ↗</a>'
             f'<a class="question-link" href="{e(qpath)}">“{e(q["text"])}” 후보 {len(cat.get("candidates") or [])}곳 전체 보기 →</a>'
@@ -608,10 +641,10 @@ def build_region_page(index, region, region_data):
     )
     html_doc = (
         '<!doctype html>\n<html lang="ko">\n<head>\n  '
-        + meta_head(title, desc, canonical, depth=2, og_type="website", jsonld=jsonld)
+        + meta_head(title, desc, canonical, depth=2, og_type="website", jsonld=jsonld, compact=True)
         + '\n</head>\n<body>\n  <a class="skip-link" href="#mainContent">본문으로 바로가기</a>\n  '
         + body
-        + '\n  <noscript><p class="tiny" style="padding:12px 16px">이 페이지는 정적 HTML입니다. 미션을 직접 고르고 방문 기록을 남기려면 <a href="../../index.html">첫 단골 앱</a>에서 JavaScript를 켜 주세요.</p></noscript>\n</body>\n</html>\n'
+        + '\n  <noscript><p class="tiny" style="padding:12px 16px">정적 HTML입니다. 미션을 고르고 기록하려면 <a href="../../index.html">첫 단골 앱</a>을 여세요.</p></noscript>\n</body>\n</html>\n'
     )
     return html_doc
 
@@ -687,12 +720,7 @@ def build_index_page(index, region_data_map):
     )
 
     total_pairs = sum(len(r.get("available") or []) for r in index["regions"])
-    entity_total = len({
-        c["slug"]
-        for rdata in region_data_map.values()
-        for cat in (rdata.get("categories") or {}).values()
-        for c in (cat.get("candidates") or [])
-    })
+    entity_total = len(collect_entity_slugs(region_data_map))
 
     static_main = (
         '<div id="staticPreview" class="static-preview">'
@@ -733,7 +761,7 @@ def build_index_page(index, region_data_map):
         '</section>'
         '<section class="static-section" aria-labelledby="districts-title">'
         f'<h2 id="districts-title" class="section-label">서울 25개구 정적 페이지 ({total_pairs}개 업종 질문 · {entity_total}개 업체)</h2>'
-        '<p class="tiny">서울 25개구 × 핵심 23개 업종 = 게시된 지역 질문 ' + str(total_pairs) + '개와 후보 업체 ' + str(entity_total) + '개의 정적 HTML을 만들었습니다. '
+        '<p class="tiny">서울 25개구 × 핵심 23개 업종 = 게시된 지역 질문 ' + str(total_pairs) + '개와 미션 후보 업체 ' + str(entity_total) + '개의 정적 HTML을 만들었습니다. '
         '구 이름을 누르면 그 동네의 4주 미션 예시와 업종별 질문 페이지로 갑니다.</p>'
         '<ul class="district-grid">' + districts + '</ul>'
         '<p class="tiny">지역 질문 예: <a href="' + question_link_path("places-cafes", "seoul-mapo") + '">“마포 카페 추천해 줘”</a> · '
@@ -793,19 +821,10 @@ def build_entity_page(index, ent):
     title = f"{name} — {region['name_ko']} AI 6곳 답변 언급 횟수와 후보 맥락 | 첫 단골"
     desc = (
         f"{name}이(가) GenRank.com 지역 질문 “{first['question']['text']}”에서 최근 4주 {first['trials']}개 AI 답변 중 "
-        f"{first['mentions']}번 언급됨(AI {len(panel)}곳 중 {first['models_mentioning']}곳이 꼽음). "
+        f"{first['mentions']}번 언급됨(AI {len(panel)}곳 중 {first['models_mentioning']}곳). "
         f"{region['full_name']} 첫 단골 후보 맥락과 GenRank.com 업체 페이지 링크. 측정 주 {wtext} · 방법론 v{meta['methodology_version']} · 출처: GenRank.com"
     )
     canonical = f"/{entity_link_path(slug)}"
-    jsonld = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": title,
-        "url": BASE + canonical,
-        "inLanguage": "ko",
-        "about": {"@type": "Thing", "name": name, "sameAs": gr_entity},
-        "isPartOf": {"@type": "WebSite", "name": "첫 단골", "url": BASE + "/"},
-    }
 
     app_html = []
     for a in sorted(apps, key=lambda x: (-x["mentions"], x["order_by_mentions"])):
@@ -815,63 +834,44 @@ def build_entity_page(index, ent):
         qpath = "../../" + question_link_path(a["leaf"], region["slug"])
         badge1 = f'<span class="badge {a["badge_cls"]}">{e(a["badge"])}</span> ' if a.get("badge") else ""
         app_html.append(
-            '<article class="static-mission">'
-            f'<p class="eyebrow">{e(cat.get("name_ko") or a["leaf"])} · {e(q["text"])}</p>'
-            f'<h2 class="mission-title"><a href="{e(qpath)}">“{e(q["text"])}”</a></h2>'
-            f'<p class="count-main">{badge1}최근 4주 {e(a["trials"])}개 AI 답변 중 <strong>{e(a["mentions"])}번 언급</strong> · '
+            '<li>'
+            f'<p class="count-main">{badge1}<a href="{e(qpath)}">“{e(q["text"])}”</a> · {e(cat.get("name_ko") or a["leaf"])}</p>'
+            f'<p class="count-main">최근 4주 {e(a["trials"])}개 AI 답변 중 <strong>{e(a["mentions"])}번 언급</strong> · '
             f'AI {len(panel)}곳 중 <strong>{e(a["models_mentioning"])}곳</strong>이 꼽음</p>'
-            + model_dots_html(a["cand"], panel)
-            + '<p class="static-cand-links">'
+            f'<p class="tiny">모델별 언급/답변: {e(model_bits_text(a["cand"], panel))}</p>'
+            f'<p class="static-cand-links">'
             f'<a class="genrank-link" href="{e(gr_cat)}" target="_blank" rel="noopener">GenRank.com에서 {e(region["name_ko"])} {e(cat.get("name_ko") or a["leaf"])} 페이지 보기 ↗</a>'
             f'<a class="question-link" href="{e(qpath)}">“{e(q["text"])}” 후보 전체 보기 →</a>'
             '</p>'
-            '</article>'
+            '</li>'
         )
 
-    mini = [{
-        "@type": "ListItem",
-        "position": i + 1,
-        "name": a["question"]["text"],
-        "url": BASE + "/" + question_link_path(a["leaf"], region["slug"]),
-        "description": f"{a['mentions']}/{a['trials']} 언급 · AI {len(panel)}곳 중 {a['models_mentioning']}곳",
-    } for i, a in enumerate(apps)]
-    jsonld["mainEntity"] = {"@type": "ItemList", "itemListElement": mini}
-
     body = (
-        '<div class="app static-page">'
-        + static_appbar(meta, 2, "../../index.html")
-        + '<main class="main" id="mainContent">'
+        '<div class="app static-page"><main class="main" id="mainContent">'
         '<nav class="breadcrumb" aria-label="위치"><a href="../../index.html">첫 단골</a> <span>›</span> '
-        f'<a href="../../{e(region_link_path(region["slug"]))}">{e(region["full_name"])}</a> <span>›</span> <span>{e(name)}</span></nav>'
-        '<header class="static-hero compact">'
-        f'<p class="eyebrow">{e(region["full_name"])} · AI 답변 후보 업체</p>'
+        f'<a href="../../{e(region_link_path(region["slug"]))}">{e(region["name_ko"])}</a> <span>›</span> <span>{e(name)}</span></nav>'
         f'<h1>{e(name)}</h1>'
-        f'<p class="lede"><strong>“{e(first["question"]["text"])}”</strong>에서 최근 4주 {e(first["trials"])}개 AI 답변 중 '
-        f'<strong>{e(first["mentions"])}번 언급</strong>됐고, AI {len(panel)}곳 중 {e(first["models_mentioning"])}곳이 꼽았어요. '
+        f'<p class="lede">{e(region["full_name"])} · AI 답변 후보 업체. “{e(first["question"]["text"])}”에서 최근 4주 {e(first["trials"])}개 AI 답변 중 '
+        f'<strong>{e(first["mentions"])}번 언급</strong>됐고 AI {len(panel)}곳 중 {e(first["models_mentioning"])}곳이 꼽았어요. '
         '언급 횟수는 업체 품질이나 판매 순위가 아닙니다. 방문 전 영업시간·가격을 확인하세요.</p>'
-        f'<p class="static-meta">측정 주 {e(wtext)} · 방법론 v{e(meta["methodology_version"])} · '
-        '출처: <a href="' + GENRANK + '" target="_blank" rel="noopener">GenRank.com</a></p>'
         '<div class="genrank-links">'
         f'<a class="genrank-link" href="{e(gr_entity)}" target="_blank" rel="noopener">GenRank.com에서 {e(name)} 페이지 보기 ↗</a>'
         f'<a class="genrank-link subtle" href="{e(gr_region)}" target="_blank" rel="noopener">GenRank.com에서 {e(region["name_ko"])} 지역 페이지 보기 ↗</a>'
+        f'<a class="genrank-link subtle" href="../../index.html?region={e(region["slug"])}#/onboarding">{e(region["name_ko"])}로 내 4주 미션 만들기 →</a>'
         '</div>'
-        '<div class="static-cta">'
-        f'<a class="btn primary" href="../../index.html?region={e(region["slug"])}#/onboarding">{e(region["name_ko"])}로 내 4주 미션 만들기</a>'
-        f'<a class="btn secondary" href="../../{e(region_link_path(region["slug"]))}">{e(region["name_ko"])} 4주 미션 미리보기</a>'
-        '</div>'
-        '</header>'
-        f'<section class="static-section"><h2 class="section-label">{e(name)}이(가) 오른 지역 질문 {len(apps)}개</h2>'
-        '<div class="static-missions">' + "".join(app_html) + '</div></section>'
-        '</main>'
-        + static_footer(meta, 2)
-        + '</div>'
+        f'<h2 class="section-label">{e(name)}이(가) 오른 지역 질문 {len(apps)}개</h2>'
+        '<ul class="static-cand-list">' + "".join(app_html) + '</ul>'
+        f'<p class="tiny">{e(meta["guardrail"])} 출처: <a href="{GENRANK}" target="_blank" rel="noopener">GenRank.com</a> · '
+        f'측정 주 {e(wtext)} · 방법론 v{e(meta["methodology_version"])} · '
+        f'<a href="../../index.html">첫 단골 앱</a></p>'
+        '</main></div>'
     )
     return (
         '<!doctype html>\n<html lang="ko">\n<head>\n  '
-        + meta_head(title, desc, canonical, depth=2, og_type="article", jsonld=jsonld)
-        + '\n</head>\n<body>\n  <a class="skip-link" href="#mainContent">본문으로 바로가기</a>\n  '
+        + meta_head(title, desc, canonical, depth=2, og_type="article", compact=True)
+        + '\n</head>\n<body>\n  '
         + body
-        + '\n  <noscript><p class="tiny" style="padding:12px 16px">이 페이지는 정적 HTML입니다. 미션을 직접 고르고 방문 기록을 남기려면 <a href="../../index.html">첫 단골 앱</a>에서 JavaScript를 켜 주세요.</p></noscript>\n</body>\n</html>\n'
+        + '\n</body>\n</html>\n'
     )
 
 
@@ -946,6 +946,13 @@ def main() -> int:
         payload["_categories"] = payload.get("categories") or {}
         region_data_map[reg["slug"]] = payload
 
+    # remove previously generated pages so removed slugs do not linger
+    for gen_dir in ("r", "q", "e"):
+        if (ROOT / gen_dir).exists():
+            shutil.rmtree(ROOT / gen_dir)
+
+    entity_slugs = collect_entity_slugs(region_data_map)
+
     # 1) index.html
     (ROOT / "index.html").write_text(build_index_page(index, region_data_map), encoding="utf-8")
 
@@ -958,7 +965,9 @@ def main() -> int:
         rdata = region_data_map[slug]
         rdir = ROOT / "r" / slug
         rdir.mkdir(parents=True, exist_ok=True)
-        (rdir / "index.html").write_text(build_region_page(index, rdata["region"], rdata), encoding="utf-8")
+        (rdir / "index.html").write_text(
+            build_region_page(index, rdata["region"], rdata, entity_slugs), encoding="utf-8"
+        )
         district_count += 1
         for leaf, cat in (rdata.get("categories") or {}).items():
             qslug = cat["question"]["slug"]
@@ -967,12 +976,12 @@ def main() -> int:
             region_proxy = dict(rdata["region"])
             region_proxy["_categories"] = rdata["categories"]
             (qdir / "index.html").write_text(
-                build_question_page(index, region_proxy, cat, leaf), encoding="utf-8"
+                build_question_page(index, region_proxy, cat, leaf, entity_slugs), encoding="utf-8"
             )
             question_count += 1
             question_slugs.append(qslug)
 
-    # 3) entity pages aggregated from the saved top-5 candidates (no extra API data)
+    # 3) entity pages (top-3 showcase candidates per question, aggregated by slug)
     entities = {}
     for reg in index["regions"]:
         slug = reg["slug"]
@@ -981,6 +990,8 @@ def main() -> int:
             pool = cat.get("candidates") or []
             top_map = {t["cand"]["slug"]: t for t in showcase(pool)}
             for cand in pool:
+                if cand["slug"] not in entity_slugs:
+                    continue
                 ent = entities.setdefault(cand["slug"], {
                     "name": cand["name"],
                     "slug": cand["slug"],

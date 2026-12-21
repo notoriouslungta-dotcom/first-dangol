@@ -3,11 +3,21 @@
 > 이사 온 첫 주말, 냉장고엔 물만 있고 동네 아는 가게가 하나도 없을 때.
 > **GenRank.com** 지역 지수에서 AI 6곳이 실제로 이름을 불러 준 업체를 4주 미션 카드로 하나씩 만나 보며 ‘첫 단골’을 만들어 주는 모바일 웹앱입니다.
 
-- **배포 주소**: https://notoriouslungta-dotcom.github.io/first-dangol/
+## 한눈에: 실행과 GenRank API 호출
+
+- **한 줄 설명**: 이사 온 동네에서 AI 6곳이 이름을 부른 가게를 4주 동안 매주 한 곳씩 만나 ‘첫 단골’을 만드는 모바일 웹앱
+- **배포 주소(로그인 불필요)**: https://notoriouslungta-dotcom.github.io/first-dangol/ · 정적 예: `r/seoul-mapo/` · `q/places-cafes--seoul-mapo/` · `e/프릳츠-도화점-seoul-mapo/`
+- **로컬 실행**: `python3 -m http.server 8000` → http://localhost:8000/
+- **GenRank.com API v2 호출 코드**: 루트 **`build_data.py`** — `API_BASE = "https://www.genrank.com/api/v2"`, `GenRankClient.get()`가 `GET {API_BASE}{path}?language=ko`를 `Authorization: Bearer $GENRANK_API_KEY`로 호출(`urllib.request.urlopen`). 호출 경로: `/regions`, `/models`, `/methodology`, `/runs?scope=regional&weeks=4`, `/categories?limit=1000`, `/questions/{leaf}--{region}/results`(359쌍), `/questions/{leaf}--{region}/history?weeks=2`(359쌍). 상세: [`API_USAGE.md`](API_USAGE.md)
+- **빌드·검증 명령**: `GENRANK_API_KEY=... python3 build_data.py` → `python3 scripts/build_static.py` → `python3 scripts/check.py` · 앱 QA `python3 scripts/qa_mobile.py` · 정적 QA `python3 scripts/qa_static.py` · 주간 자동 갱신 `scripts/weekly_refresh.sh` (워크플로 정의 `docs/ci/weekly-snapshot.yml`)
+- **빈 결과·느린 응답·오류 처리**: `app.js`의 `fetchJson`(12초 타임아웃)·`describeError`·`renderError`(이유·다시 시도·GenRank 링크), 빈 후보·빈 동네·빈 리포트 상태 블록
+- **표시 원칙**: `data/` 저장 스냅샷만 사용(앱 실행 중 API 호출 0회), 점수 재계산·‘1위’ 표현 없이 API counts만 표시, 측정 주 2026-12-20 ~ 12-26 · 방법론 v7.2 · 출처: GenRank.com
+
 - **데이터 출처**: GenRank.com API v2 · 측정 주 **2026-12-20 (일) ~ 12-26** · 방법론 **v7.2**
 - **실행 환경**: 바닐라 HTML / CSS / JavaScript (외부 라이브러리 0) · 정적 데이터 스냅샷(런타임 API 호출 0)
-- **정적 페이지**: `index.html` 첫 HTML에 마포구 예시 4주 미션·실제 후보·GenRank.com 링크를 정적으로 포함 + 서울 25개구 `r/{region}/` · 지역 질문 359개 `q/{leaf}--{region}/` · 후보 업체 1,771개 `e/{slug}/` · `sitemap.xml`(2,156 URLs) · `robots.txt`
+- **정적 페이지**: `index.html` 첫 HTML에 마포구 예시 4주 미션·실제 후보·GenRank.com 링크를 정적으로 포함 + 서울 25개구 `r/{region}/` · 지역 질문 359개 `q/{leaf}--{region}/` · 미션 후보 업체 1,073개 `e/{slug}/` · `sitemap.xml`(1,458 URLs) · `robots.txt`
 - **자동 갱신**: 매주 월요일 09:00(KST) 새 측정 주 스냅샷과 정적 페이지를 다시 빌드하는 `scripts/weekly_refresh.sh` + GitHub Actions 워크플로 정의(`docs/ci/weekly-snapshot.yml`)
+
 
 ## 왜 만들었나
 
@@ -54,8 +64,8 @@
 | `index.html` | 앱 셸 + **정적 미리보기**(`#staticPreview`): 서비스 한 줄 설명, 마포구 예시 4주 미션 4장, 실제 후보·수치(예: 프릳츠 도화점 — 최근 4주 24개 AI 답변 중 18번 언급 · AI 6곳 중 5곳이 꼽음), 질문 원문, GenRank.com 지역·업종×지역·업체 링크, 측정 주·방법론. JavaScript가 로드되면 같은 데이터로 만든 인터랙티브 미션 덱으로 자연스럽게 바뀝니다. 첫 HTML에는 ‘불러오는 중’ 문구가 없습니다. |
 | `r/{region}/index.html` × 25 | 서울 25개구별 정적 랜딩 페이지. 기본 생활 유형 4주 미션 예시(후보 5곳 중 배지 3곳), 23개 업종 질문 목록, GenRank.com 지역/업종×지역/업체 링크, 다른 구 링크 |
 | `q/{leaf}--{region}/index.html` × 359 | 지역 질문별 정적 페이지. 질문 원문, 최근 4주 창, 답변 수, 후보 5곳의 언급 횟수·모델별 점(6곳)·인용 출처, GenRank.com 질문·지역·업체 링크 |
-| `e/{slug}/index.html` × 1,771 | 후보 업체별 정적 페이지. 그 업체가 오른 지역 질문·언급 횟수·모델별 점·배지, GenRank.com 업체·지역·업종 페이지 링크 |
-| `sitemap.xml` | 위 2,156개 공개 주소(홈 + 25개구 + 359개 질문 + 1,771개 업체) |
+| `e/{slug}/index.html` × 1,073 | 미션 후보 업체별 정적 페이지(질문마다 배지 3곳, 슬러그로 묶음). 그 업체가 오른 지역 질문·언급 횟수·모델별 점·배지, GenRank.com 업체·지역·업종 페이지 링크 |
+| `sitemap.xml` | 위 1,458개 공개 주소(홈 + 25개구 + 359개 질문 + 1,073개 업체) |
 | `robots.txt` | `Allow: /` + sitemap 주소 (noindex 없음) |
 | `404.html` | 없는 주소 안내 + 서울 25개구 링크 |
 | `assets/og-image.png` | 1200×630 공유 그림 (`scripts/make_og.py`로 생성) |
@@ -103,7 +113,7 @@
 | 질문 주간 기록 | `GET /questions/{leaf}--{region}/history?language=ko&weeks=2` | 지난주 대비 `이번 주 새로 꼽힌 후보` 배지 |
 
 - **빌드 타임 1회 스냅샷**: 메타 5콜 + 결과 359콜 + history 359콜 = **723콜** (하루 한도 1,000건 이내, 2026-12-21 실행). 앱 런타임에는 API 호출 0회(정적 JSON).
-- `scripts/build_data.py`는 표준 라이브러리만 사용합니다. **28콜/분 자체 속도 제한**, `429`/`503`의 `Retry-After` 대기 후 재시도, `QUOTA_EXCEEDED` 시 중단 후 캐시로 재개(`--max-seconds`), `X-Quota-*` 헤더 로그(키 값은 절대 출력하지 않음).
+- `build_data.py`(루트, `scripts/build_data.py`는 호환 래퍼)는 표준 라이브러리만 사용합니다. **28콜/분 자체 속도 제한**, `429`/`503`의 `Retry-After` 대기 후 재시도, `QUOTA_EXCEEDED` 시 중단 후 캐시로 재개(`--max-seconds`), `X-Quota-*` 헤더 로그(키 값은 절대 출력하지 않음).
 - API 키는 **vault 시크릿 `GENRANK_API_KEY`** 로 주입되는 환경변수로만 읽습니다. 저장소·데이터·화면·커밋·로그 어디에도 키 값이 없습니다.
 
 ## 데이터 스냅샷
@@ -131,7 +141,7 @@ python3 -m http.server 8000
 # 스냅샷 · 정적 페이지 검증 (네트워크 불필요)
 python3 scripts/check.py
 
-# 스냅샷에서 정적 HTML 2,156개 재생성 (index, r/, q/, e/, sitemap, robots, 404)
+# 스냅샷에서 정적 HTML 1,458개 재생성 (index, r/, q/, e/, sitemap, robots, 404)
 python3 scripts/build_static.py
 
 # 공유 그림 1200×630 재생성 (Playwright 필요)
@@ -141,10 +151,10 @@ python3 scripts/make_og.py
 GENRANK_API_KEY=... scripts/weekly_refresh.sh
 
 # 스냅샷 다시 빌드 (키는 환경변수로만 주입; 저장소 밖 cache/ 사용)
-GENRANK_API_KEY=... python3 scripts/build_data.py
+GENRANK_API_KEY=... python3 build_data.py
 #   이어서 실행: 같은 명령을 다시 실행하면 캐시된 응답은 건너뛰고 나머지만 받습니다 (--max-seconds 240 등)
 #   샘플 스냅샷으로 오프라인 QA 데이터 만들기:
-python3 scripts/build_data.py --from-snapshot ../sample-snapshot-seoul-mapo.json
+python3 build_data.py --from-snapshot ../sample-snapshot-seoul-mapo.json
 ```
 
 ### 모바일 QA
@@ -154,14 +164,14 @@ python3 scripts/build_data.py --from-snapshot ../sample-snapshot-seoul-mapo.json
 ```bash
 pip install playwright && python3 -m playwright install chromium
 python3 scripts/qa_mobile.py          # 앱 360px 전체 흐름 QA (스크린샷 qa-output/shots/)
-python3 scripts/qa_static.py          # 정적 페이지 2,160여 개 URL + JS 꺼짐/켜짐 + 링크/오류/느린 응답 QA
+python3 scripts/qa_static.py          # 정적 페이지 1,460여 개 URL + JS 꺼짐/켜짐 + 링크/오류/느린 응답 QA
 ```
 
 검증 결과 요약은 이 저장소의 `docs/screenshots/` 스크린샷과 함께 남겼습니다. 배포 후에는 `docs/qa/mobile-360.html`(360×780 iframe 하네스)로 어떤 브라우저에서든 360px 화면을 그대로 확인할 수 있습니다.
 
 ## 새 측정 주 자동 갱신
 
-- **스케줄 스크립트**: `scripts/weekly_refresh.sh` — `GENRANK_API_KEY` 환경변수만 읽어(파일에 쓰지 않음) ① `scripts/build_data.py --refresh-meta`로 새 측정 주 스냅샷을 받아 `data/`에 저장(분당 28콜 자체 제한, 429/503 `Retry-After` 재시도, 시간이 모자라면 캐시에서 이어 받기) → ② `scripts/build_static.py`로 2,156개 정적 페이지 재생성 → ③ `scripts/check.py` 검증 → ④ `data/ r/ q/ e/ index.html 404.html sitemap.xml robots.txt`에 변경이 있으면 커밋·푸시.
+- **스케줄 스크립트**: `scripts/weekly_refresh.sh` — `GENRANK_API_KEY` 환경변수만 읽어(파일에 쓰지 않음) ① `build_data.py --refresh-meta`로 새 측정 주 스냅샷을 받아 `data/`에 저장(분당 28콜 자체 제한, 429/503 `Retry-After` 재시도, 시간이 모자라면 캐시에서 이어 받기) → ② `scripts/build_static.py`로 1,458개 정적 페이지 재생성 → ③ `scripts/check.py` 검증 → ④ `data/ r/ q/ e/ index.html 404.html sitemap.xml robots.txt`에 변경이 있으면 커밋·푸시.
 - **GitHub Actions 워크플로**: `docs/ci/weekly-snapshot.yml`에 준비된 정의를 두었습니다(`cron: "0 0 * * 1"` = 매주 월요일 09:00 KST, 수동 `workflow_dispatch` 포함, `GENRANK_API_KEY` 시크릿이 없으면 기존 스냅샷을 유지하고 초록불로 종료).※ 이 저장소의 GitHub 연결 앱에 workflows 쓰기 권한이 없어 `.github/workflows/`에 바로 푸시할 수 없었습니다. 저장소에 직접 `.github/workflows/weekly-snapshot.yml`로 복사하고 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 등록하면 매주 월요일 자동 실행됩니다. 대신 로컬 cron·스케줄러에서 `scripts/weekly_refresh.sh`를 주 1회 실행해도 같은 결과가 됩니다.
 - **앱 쪽 감지**: 프로필에 저장된 마지막 확인 측정 주(`profile.lastSeenWeek`)와 `data/index.json`의 `meta.week_start`가 다르면 미션 덱·리포트 상단에 **`새 측정 주 2026-12-20 스냅샷으로 카드가 갱신됐어요. (지난 측정 주 2026-12-13 → 2026-12-20)`** 배너가 뜨고, 덱에는 `측정 주 · 지난 측정 주 → 이번 주 · 매주 월요일 새 측정 주로 자동 갱신` 안내가 상시 표시됩니다.
 - **응답 저장**: 앱 실행 중에는 API 호출 0회(정적 JSON만 읽음). 스냅샷 JSON에 `week_start`·`previous_week`·`methodology_version`·`generated_at`·패널 6곳이 들어 있어 오프라인에서도 갱신 여부를 비교할 수 있습니다.
@@ -214,19 +224,21 @@ python3 scripts/qa_static.py          # 정적 페이지 2,160여 개 URL + JS �
 ```
 .
 ├── index.html                 # 앱 셸 + 정적 미리보기 (build_static.py가 생성)
+├── build_data.py              # GenRank API v2 호출·스냅샷 빌더 (루트)
+├── API_USAGE.md               # 호출 경로·코드 위치·실행 순서 요약
 ├── style.css                  # 모바일 퍼스트 스타일 + 디자인 토큰 주석
 ├── app.js                     # 바닐라 JS: 라우팅·미션 플랜·방문 기록·Canvas PNG
 ├── 404.html / robots.txt / sitemap.xml / favicon.svg
 ├── assets/og-image.png        # 1200×630 공유 그림
 ├── r/<region>/index.html      # 서울 25개구 정적 랜딩 페이지
 ├── q/<slug>/index.html        # 지역 질문 359개 정적 페이지
-├── e/<slug>/index.html        # 후보 업체 1,771개 정적 페이지
+├── e/<slug>/index.html        # 미션 후보 업체 1,073개 정적 페이지
 ├── data/
 │   ├── index.json
 │   └── regions/seoul-*.json   # 25개구 스냅샷
 ├── scripts/
-│   ├── build_data.py          # GenRank API v2 → data/ (표준 라이브러리만)
-│   ├── build_static.py        # data/ → index.html·r/·q/·sitemap·robots·404
+│   ├── build_data.py          # 호환용 래퍼 (실제 코드는 루트 build_data.py)
+│   ├── build_static.py        # data/ → index.html·r/·q/·e/·sitemap·robots·404
 │   ├── make_og.py             # 1200×630 공유 그림 생성
 │   ├── check.py               # 데이터·정적 페이지·문구·시크릿 검증
 │   ├── qa_mobile.py           # 360px 모바일 뷰포트 Playwright QA
@@ -242,6 +254,6 @@ python3 scripts/qa_static.py          # 정적 페이지 2,160여 개 URL + JS �
 ## AI 도구 사용과 남의 자료
 
 - 구현·문서·영상: Pickle(AI 비서, Anthropic Claude 기반)와 함께 작성했고, 실제 브라우저(모바일 360px 뷰포트)에서 온보딩부터 PNG 저장까지 실행해 검증했습니다.
-- 정적 페이지(2,156개)·공유 그림·QA 스크립트도 같은 도구로 생성·검증했습니다.
+- 정적 페이지(1,458개)·공유 그림·QA 스크립트도 같은 도구로 생성·검증했습니다.
 - 외부 라이브러리·프레임워크·이미지·폰트 없음: HTML/CSS/JS와 Canvas 2D만 사용했습니다.
 - 데이터: GenRank.com 공개 API v2 응답. 모든 화면·카드에 `출처: GenRank.com`과 해당 페이지 링크를 표시하며, 전체 지수를 재배포하지 않고 업종별 후보 몇 곳만 사용합니다.

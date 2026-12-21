@@ -57,7 +57,7 @@ jobs:
         run: |
           set +e
           for attempt in 1 2 3; do
-            python3 scripts/build_data.py \
+            python3 build_data.py \
               --cache "$RUNNER_TEMP/genrank-cache" \
               --per-minute 28 \
               --max-seconds 1500 \

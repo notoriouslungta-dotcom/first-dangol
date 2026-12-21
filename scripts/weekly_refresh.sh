@@ -22,7 +22,7 @@ CACHE_DIR="${GENRANK_CACHE_DIR:-$HOME/.cache/first-dangol-genrank}"
 ok=0
 for attempt in 1 2 3; do
   set +e
-  python3 scripts/build_data.py \
+  python3 build_data.py \
     --cache "$CACHE_DIR" \
     --per-minute 28 \
     --max-seconds 1500 \

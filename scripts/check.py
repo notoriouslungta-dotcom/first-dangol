@@ -209,12 +209,13 @@ def main() -> int:
             errors.append("sitemap missing question page: %s" % qslug)
 
     from urllib.parse import quote as url_quote
-    entity_slugs = {
-        c["slug"]
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_static  # noqa: E402
+    entity_payloads = {
+        reg["slug"]: json.loads((ROOT / reg["file"]).read_text(encoding="utf-8"))
         for reg in regions
-        for cat in (json.loads((ROOT / reg["file"]).read_text(encoding="utf-8")).get("categories") or {}).values()
-        for c in (cat.get("candidates") or [])
     }
+    entity_slugs = build_static.collect_entity_slugs(entity_payloads)
     entity_pages = sorted((ROOT / "e").glob("*/index.html"))
     if len(entity_pages) != len(entity_slugs):
         errors.append("expected %d entity static pages, found %d" % (len(entity_slugs), len(entity_pages)))
@@ -228,6 +229,20 @@ def main() -> int:
     expected_sitemap = 1 + len(regions) + total_pairs + len(entity_slugs)
     if sitemap_text.count("<loc>") != expected_sitemap:
         errors.append("sitemap has %d URLs, expected %d" % (sitemap_text.count("<loc>"), expected_sitemap))
+
+    # API-calling code must live at the repository root so reviewers find it first.
+    root_build = ROOT / "build_data.py"
+    if not root_build.exists():
+        errors.append("build_data.py missing at repository root")
+    else:
+        bt = root_build.read_text(encoding="utf-8")
+        for needle in ("https://www.genrank.com/api/v2", "urllib.request", "GENRANK_API_KEY", "/questions/%s--%s/results"):
+            if needle not in bt:
+                errors.append("build_data.py missing API usage marker: %s" % needle)
+    if not (ROOT / "API_USAGE.md").exists():
+        errors.append("API_USAGE.md missing at repository root")
+    if not (ROOT / "scripts" / "weekly_refresh.sh").exists():
+        errors.append("scripts/weekly_refresh.sh missing")
 
     summary = {
         "week_start": meta.get("week_start"),
