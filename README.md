@@ -110,7 +110,7 @@ pip install playwright && python3 -m playwright install chromium
 python3 scripts/qa_mobile.py          # 스크린샷은 qa-output/ 에 저장
 ```
 
-검증 결과 요약은 이 저장소의 `docs/screenshots/` 스크린샷과 함께 남겼습니다.
+검증 결과 요약은 이 저장소의 `docs/screenshots/` 스크린샷과 함께 남겼습니다. 배포 후에는 `docs/qa/mobile-360.html`(360×780 iframe 하네스)로 어떤 브라우저에서든 360px 화면을 그대로 확인할 수 있습니다.
 
 ## 개인정보 · 접근성 · 고지
 
